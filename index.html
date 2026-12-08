@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPOILER — маска возможного будущего</title>
+<meta name="claude:search" content="Лендинг вымышленного устройства SPOILER — маски, которая перед трудным выбором показывает восемь секунд одного из возможных продолжений жизни за минуты жизни. Тёмный первый экран с видео маски, синие линии и кольца, анимированная схема развилки, которая вращается и светится, и интерактивный экран согласия с ценой и обратным отсчётом. Учебный дизайн-проект в жанре design fiction и антиутопии.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тихая антиутопия — вежливый сервис, который продаёт минуты жизни
+   IDEA: страница ведёт себя как интерфейс маски: шум снаружи, ясность у развилки, туман дальше
+   PICTURE: видео маски на чёрном, живая схема развилки из колец и лучей
+   COLOUR and TYPE: #101010, кобальт #163BF1, бумага #F4F5F1; Inter 200/300/400 как в макете
+   LAYOUT: десктоп по координатам макета 1512, ниже 900px — колонка */
+:root{color-scheme:light;--ink:#101010;--blue:#163BF1;--blue2:#0636FA;--paper:#F4F5F1;--u:min(1px,calc(100vw / 1512))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--blue);font:300 16px/1.2 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.abs{position:absolute}
+.grain{position:absolute;inset:-50%;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");animation:grain .9s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.fade{height:clamp(60px,calc(150*var(--u)),150px);background:linear-gradient(180deg,var(--a),var(--b))}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:fixed;z-index:50;left:calc(130*var(--u));top:calc(19*var(--u));width:calc(1252*var(--u))}
+.pill{transition:box-shadow .4s}.top.sc .pill{box-shadow:0 14px 34px -14px rgba(0,0,0,.4),0 0 0 1px rgba(16,16,16,.06)}
+.tickw{position:absolute;z-index:6;left:calc(130*var(--u));top:calc(33*var(--u) + max(38px,calc(44*var(--u))));width:calc(1252*var(--u))}
+.pill{position:relative;height:calc(44*var(--u));min-height:38px;background:#fff;border-radius:999px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:calc(52*var(--u));padding:0 calc(44*var(--u));color:var(--blue)}
+.nl{display:flex;align-items:center;gap:calc(44*var(--u))}
+.nl:first-child{justify-content:flex-start}.nl:last-of-type{justify-content:flex-end}
+.pill .nl a,.drop a{position:relative;display:inline-flex;align-items:baseline;gap:.5em;white-space:nowrap;font:400 max(10px,calc(12.44*var(--u)))/1 Inter,sans-serif;letter-spacing:.02em;color:#101010;transition:color .3s}
+.pill .nl a:hover,.pill .nl a:focus-visible,.drop a:hover,.drop a:focus-visible{color:var(--blue)}
+.pill .nl a i,.drop a i{font-style:normal;font-size:.85em;opacity:.5}
+.pill .nl a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.pill .nl a:hover::after,.pill .nl a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+.pill .nl a:focus-visible{outline:none}
+.badge{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .4em;border-radius:99px;background:var(--blue);color:#fff;font-size:.85em;line-height:1}
+.badge[hidden]{display:none}
+.mb{display:none;justify-self:end;width:40px;height:34px;margin-right:-8px;padding:0;border:0;background:none;color:#101010;cursor:pointer;position:relative}
+.mb span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;border-radius:2px;transition:transform .35s,opacity .25s,top .35s}
+.mb span:nth-child(1){top:11px}.mb span:nth-child(2){top:16.5px}.mb span:nth-child(3){top:22px}
+.mb[aria-expanded=true] span:nth-child(1){top:16.5px;transform:rotate(45deg)}.mb[aria-expanded=true] span:nth-child(2){opacity:0}.mb[aria-expanded=true] span:nth-child(3){top:16.5px;transform:rotate(-45deg)}
+.mb:hover{color:var(--blue)}.mb:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+.drop{display:none}
+.logo svg{display:block;width:calc(127*var(--u));min-width:96px;height:auto}
+.logo .eye{transform-box:fill-box;transform-origin:center;animation:blink 7s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.tick{margin-top:0;height:calc(21*var(--u));min-height:17px;background:var(--blue);border-radius:999px;overflow:hidden;display:flex;align-items:center}
+.tick div{display:flex;flex:none;gap:2em;padding-right:2em;white-space:nowrap;color:#fff;font:300 max(10px,calc(12.44*var(--u)))/1 Inter,sans-serif;animation:run 38s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+@media(max-width:1100px){.top{left:16px;right:16px;width:auto;top:12px}.tickw{left:16px;right:16px;width:auto;top:60px}.pill{grid-template-columns:auto 1fr;padding:0 18px}.nl{display:none}.pill .logo{justify-self:start}.mb{display:block}
+.drop{position:absolute;left:0;right:0;top:calc(100% + 10px);display:grid;gap:2px;padding:12px;border-radius:22px;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.5);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s,transform .3s}
+.drop.open{opacity:1;transform:none;pointer-events:auto}.drop a{padding:12px 10px;font-size:15px}.tick{margin-top:0}}
+</style>
+<header class="top" id="hdr">
+  <nav class="pill" aria-label="Главное меню">
+    <div class="nl"><a href="#about">О ПРОЕКТЕ</a><a href="#scheme">СОСТАВ БУДУЩЕГО</a><a href="#demo">УСЛОВИЯ ДЕМО</a></div>
+    <a class="logo" href="#" aria-label="SPOILER">
+      <svg viewBox="0 0 127 13" fill="none" aria-hidden="true"><path class="eye" d="M36.8467 0.189614C37.0261 0.257103 37.207 0.322876 37.3881 0.388735C42.0002 2.62617 47.4669 6.3065 53.2798 5.96879L53.7301 5.94275L53.4756 6.08806C50.0071 8.07304 50.5613 7.01191 52.3907 9.64543L52.525 9.83812L52.1295 9.70934C46.9134 7.99751 47.3651 8.06269 41.3907 8.33769L40.8138 8.3673L40.3635 8.39334L40.6181 8.24803C43.7344 6.46458 39.2934 3.42618 37.0323 0.917706C36.8841 0.698815 36.7232 0.479196 36.5493 0.259243L36.3438 0L36.8467 0.189614Z" fill="#1194E0"/><g fill="#101010"><path d="M110.496 12.698V5.2251H118.276C120.075 5.2251 121.551 5.32483 122.705 5.5243C123.86 5.72134 124.714 5.99257 125.269 6.338C125.823 6.68343 126.101 7.07629 126.101 7.51658C126.101 7.95688 125.823 8.3473 125.269 8.68786C124.714 9.02842 123.863 9.29601 122.717 9.49061C121.57 9.68279 120.105 9.77887 118.321 9.77887H112.025V8.96153H118.231C119.46 8.96153 120.449 8.90315 121.199 8.78638C121.956 8.66962 122.503 8.50421 122.84 8.29014C123.185 8.07364 123.357 7.81579 123.357 7.51658C123.357 7.21737 123.185 6.95587 122.84 6.73208C122.495 6.50828 121.945 6.33557 121.188 6.21394C120.431 6.08988 119.43 6.02785 118.186 6.02785H113.284V12.698H110.496ZM121.334 9.34101L127 12.698H123.762L118.186 9.34101H121.334Z"/><path d="M91.5752 12.698V5.2251H105.471V6.02785H94.3633V8.55286H104.751V9.35561H94.3633V11.8952H105.651V12.698H91.5752Z"/><path d="M73.7666 12.698V5.2251H76.5547V11.8952H87.2575V12.698H73.7666Z"/><path d="M68.1768 5.2251V12.698H65.3887V5.2251H68.1768Z"/><path d="M60.7003 8.96165C60.7003 9.7498 60.2618 10.4309 59.3849 11.005C58.508 11.5791 57.3051 12.0218 55.7761 12.3332C54.2472 12.6446 52.5008 12.8002 50.5372 12.8002C48.5735 12.8002 46.8272 12.6446 45.2982 12.3332C43.7692 12.0218 42.5663 11.5791 41.6894 11.005C40.8125 10.4309 40.374 9.7498 40.374 8.96165C40.374 8.17349 40.8125 7.49237 41.6894 6.91829C42.5663 6.3442 43.7692 5.90147 45.2982 5.5901C46.8272 5.27873 48.5735 5.12305 50.5372 5.12305C52.5008 5.12305 54.2472 5.27873 55.7761 5.5901C57.3051 5.90147 58.508 6.3442 59.3849 6.91829C60.2618 7.49237 60.7003 8.17349 60.7003 8.96165ZM58.0021 8.96165C58.0021 8.31458 57.6686 7.76847 57.0015 7.32331C56.342 6.87815 55.4463 6.54124 54.3146 6.31257C53.1904 6.08391 51.9312 5.96958 50.5372 5.96958C49.1431 5.96958 55.3506 11.4089 54.2188 11.6375C53.0946 11.8662 44.7286 6.87815 44.0615 7.32331C43.402 7.76847 43.0722 8.31458 43.0722 8.96165C43.0722 9.60871 43.402 10.1548 44.0615 10.6C44.7286 11.0451 45.6242 11.3821 46.7485 11.6107C47.8802 11.8394 49.1431 11.9537 50.5372 11.9537C51.9312 11.9537 53.1904 11.8394 54.3146 11.6107C55.4463 11.3821 56.342 11.0451 57.0015 10.6C57.6686 10.1548 58.0021 9.60871 58.0021 8.96165Z"/><path d="M21.1777 12.698V5.2251H28.9575C30.7638 5.2251 32.2403 5.33091 33.387 5.54255C34.5412 5.75175 35.3956 6.03514 35.9502 6.39273C36.5049 6.75032 36.7822 7.14926 36.7822 7.58956C36.7822 8.02985 36.5049 8.43001 35.9502 8.79003C35.4031 9.15005 34.5562 9.4371 33.4095 9.65116C32.2627 9.8628 30.7937 9.96861 29.0024 9.96861H23.4262V9.16586H28.9125C30.1492 9.16586 31.1422 9.09654 31.8917 8.95788C32.6412 8.81922 33.1846 8.63192 33.5219 8.39596C33.8667 8.15756 34.039 7.88876 34.039 7.58956C34.039 7.29035 33.8667 7.02277 33.5219 6.78681C33.1846 6.55085 32.6375 6.36597 31.8805 6.23218C31.1235 6.09596 30.1192 6.02785 28.8675 6.02785H23.9659V12.698H21.1777Z"/><path d="M13.5808 7.09343C13.4459 6.72368 12.8988 6.43664 11.9394 6.2323C10.9801 6.02796 9.80338 5.9258 8.40932 5.9258C7.39001 5.9258 6.49811 5.97931 5.73363 6.08635C4.97664 6.19338 4.38454 6.34055 3.95733 6.52786C3.53761 6.71517 3.32775 6.92802 3.32775 7.16641C3.32775 7.36588 3.4739 7.53738 3.7662 7.6809C4.066 7.82199 4.44824 7.93997 4.91293 8.03484C5.37762 8.12727 5.86479 8.2039 6.37444 8.26471C6.8841 8.3231 7.35253 8.37053 7.77974 8.40702L10.1182 8.61136C10.7178 8.66244 11.3848 8.73298 12.1193 8.82299C12.8613 8.913 13.5696 9.03584 14.2441 9.19152C14.9262 9.34478 15.4883 9.54181 15.9305 9.78264C16.3727 10.0235 16.5938 10.319 16.5938 10.6693C16.5938 11.0731 16.2678 11.438 15.6157 11.764C14.9711 12.0899 14.0268 12.349 12.7826 12.5412C11.5459 12.7334 10.0432 12.8294 8.27441 12.8294C6.62552 12.8294 5.19774 12.7431 3.99105 12.5704C2.79186 12.3977 1.8475 12.1568 1.15797 11.8479C0.475928 11.539 0.0899392 11.1802 0 10.7715H2.87806C2.953 11.0537 3.24531 11.2872 3.75496 11.4721C4.27211 11.6545 4.92417 11.7907 5.71114 11.8807C6.5056 11.9683 7.36003 12.0121 8.27441 12.0121C9.33869 12.0121 10.2943 11.9561 11.1412 11.8442C11.9881 11.7299 12.6589 11.5718 13.1536 11.3699C13.6483 11.1656 13.8956 10.9272 13.8956 10.6547C13.8956 10.4066 13.682 10.2047 13.2548 10.049C12.8276 9.89332 12.2655 9.76683 11.5684 9.66953C10.8714 9.57222 10.1182 9.48708 9.30871 9.4141L6.47562 9.15139C4.67684 8.98354 3.2528 8.74393 2.20351 8.43256C1.15422 8.12119 0.629575 7.71374 0.629575 7.21019C0.629575 6.79179 0.978089 6.42691 1.67512 6.11554C2.37964 5.80173 3.324 5.55848 4.5082 5.38576C5.6999 5.21062 7.03025 5.12305 8.49926 5.12305C9.98325 5.12305 11.3024 5.2094 12.4566 5.38212C13.6108 5.5524 14.5252 5.78592 15.1997 6.0827C15.8818 6.37947 16.2415 6.71638 16.279 7.09343H13.5808Z"/></g></svg>
+    </a>
+    <div class="nl"><a href="#catalog">КАТАЛОГ<span class="badge" id="cart" hidden>0</span></a><a href="#rules">ПРАВИЛА</a><a href="#faq">ВОПРОСЫ</a></div>
+    <button class="mb" id="mb" type="button" aria-expanded="false" aria-controls="drop" aria-label="Открыть меню"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="drop" id="drop"><a href="#about">О ПРОЕКТЕ</a><a href="#scheme">СОСТАВ БУДУЩЕГО</a><a href="#demo">УСЛОВИЯ ДЕМО</a><a href="#catalog">КАТАЛОГ<span class="badge" id="cart2" hidden>0</span></a><a href="#rules">ПРАВИЛА</a><a href="#faq">ВОПРОСЫ</a></div>
+</header>
+
+<style>
+.hero{position:relative;height:calc(828*var(--u));min-height:520px;background:#101010;color:#fff;overflow:hidden;isolation:isolate}
+.hero .vbox{position:absolute;left:calc(4*var(--u));top:0;width:calc(1508*var(--u));height:100%;overflow:hidden;z-index:0;mix-blend-mode:difference;animation:breathe 16s ease-in-out infinite alternate;transform-origin:62% 55%}
+.hero .vid{position:absolute;left:-1.46%;top:-17.15%;width:130.84%;height:auto;display:block}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
+.hero .grain{opacity:.07;z-index:3;mix-blend-mode:screen}
+.hero .lines,.hero .curve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .curve{z-index:-1}.hero .lines{z-index:2}
+.curve path{animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0);opacity:.8}to{transform:translate(30px,-24px);opacity:1}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 90s linear infinite}.spin.r{animation-duration:120s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scan{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,transparent 0,rgba(22,59,241,.0) 45%,rgba(120,150,255,.12) 50%,transparent 55%);background-size:100% 260%;animation:scan 7s linear infinite;mix-blend-mode:screen}
+@keyframes scan{from{background-position:0 120%}to{background-position:0 -120%}}
+.hc{position:absolute;z-index:4;left:calc(131*var(--u));top:calc(158*var(--u))}
+.eb{font:400 max(11px,calc(16*var(--u)))/1.2 Inter,sans-serif;letter-spacing:.06em;color:rgba(255,255,255,.85);margin:0 0 calc(22*var(--u)) 3px}
+.h1{margin:0;font:200 max(38px,calc(74*var(--u)))/.97 Inter,sans-serif;letter-spacing:calc(-6*var(--u));letter-spacing:-.08em;color:#fff}
+.h1 span{display:block}
+.h1 .q{position:relative;display:inline-block;animation:flick 6s infinite}
+.h1 .q::before,.h1 .q::after{content:attr(data-t);position:absolute;inset:0;opacity:0}
+.h1 .q::before{color:#5f7dff;animation:gl1 6s infinite}.h1 .q::after{color:#c9d4ff;animation:gl2 6s infinite}
+@keyframes flick{0%,86%,90%,100%{opacity:1}87%{opacity:.35}89%{opacity:.8}}
+@keyframes gl1{0%,85%,92%,100%{opacity:0;transform:none}86%{opacity:.8;transform:translate(-4px,1px)}88%{opacity:.6;transform:translate(3px,-2px)}}
+@keyframes gl2{0%,85%,92%,100%{opacity:0;transform:none}87%{opacity:.7;transform:translate(4px,2px)}89%{opacity:.4;transform:translate(-2px,0)}}
+.lead{margin:calc(36*var(--u)) 0 0 5px;width:calc(420*var(--u));min-width:290px;font:200 max(15px,calc(20*var(--u)))/1.05 Inter,sans-serif;color:#fff}
+.lead p{margin:0}.lead p+p{margin-top:1em}
+.lead .glow{position:relative;display:inline-block}
+.lead .glow::after{content:"";position:absolute;left:-12px;right:-60px;bottom:-6px;height:12px;border-radius:50%;background:var(--blue);filter:blur(5px);z-index:-1;animation:pulse 3.5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45;transform:scaleX(.9)}}
+.cta{display:flex;align-items:center;justify-content:space-between;margin-top:calc(40*var(--u));width:calc(385*var(--u));min-width:280px;height:calc(60*var(--u));min-height:48px;padding:0 calc(28*var(--u)) 0 calc(24*var(--u));background:#fff;border-radius:322px;color:var(--blue);font:400 max(14px,calc(18*var(--u)))/1 Inter,sans-serif;box-shadow:0 0 0 0 rgba(22,59,241,.6);transition:box-shadow .4s,transform .4s}
+.cta svg{transition:transform .35s}.cta:hover{box-shadow:0 0 40px 6px rgba(22,59,241,.55)}.cta:hover svg{transform:translateX(6px)}
+.cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.fn{position:absolute;z-index:4;left:calc(129*var(--u));bottom:calc(22*var(--u));width:calc(470*var(--u));min-width:280px;margin:0;font:400 max(10.5px,calc(12*var(--u)))/1.15 Inter,sans-serif;color:#3C5AF1}
+@media(max-width:900px){.hero{height:auto;min-height:100svh;padding:120px 20px 28px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .vbox{left:0;top:56px;width:100%;height:60%;opacity:.85}.hero .vid{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,16,16,0) 20%,rgba(16,16,16,.9) 62%)}
+.hc,.fn{position:relative;left:auto;top:auto;bottom:auto;width:auto}.fn{margin-top:28px}.lead{width:auto;min-width:0}.cta{width:100%}}
+</style>
+<section class="hero" id="top" aria-label="Первый экран">
+  <div class="tickw" aria-hidden="true"><div class="tick"><div id="tk"></div><div id="tk2"></div></div></div>
+  <div class="vbox" aria-hidden="true"><video class="vid" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg"><source src="media/hero.mp4" type="video/mp4"></video></div>
+  <svg class="curve" viewBox="0 0 1512 828" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="cb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="50"/></filter></defs><path transform="matrix(0 1 1 0 -292 433)" d="M0 776.37C91.2 908.55 286.3 1049.77 336.9 557.18C387.5 64.59 514.6 0 572.06 0L1015 0" stroke="#163BF1" stroke-width="14" fill="none" filter="url(#cb)"/></svg>
+  <svg class="lines" viewBox="0 0 1512 828" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="rgba(255,255,255,.3)" fill="none">
+      <path d="M0 144H1512M0 615H1512" stroke-dasharray="15 15"/>
+      <path d="M701 327H1288M491 723H1498" stroke-dasharray="5 5"/>
+      <circle class="spin" cx="832" cy="409" r="464" stroke-dasharray="8 8"/>
+      <circle class="spin r" cx="1157" cy="409" r="464" stroke-dasharray="8 8"/>
+    </g>
+  </svg>
+  <div class="scan" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="hc">
+    <p class="eb rv">МАСКА ДЛЯ ПРОСМОТРА ВОЗМОЖНОГО БУДУЩЕГО</p>
+    <h1 class="h1 rv"><span>Загляни</span><span>по ту сторону</span><span><span class="q" data-t="«а если?»">«а если?»</span></span></h1>
+    <div class="lead rv">
+      <p>Тебе предстоит трудный выбор.<br>Надень маску — и перед решением<br>увидишь одно из возможных<br>продолжений своей жизни.</p>
+      <p><span class="glow">Выбор всё равно останется за тобой.</span></p>
+    </div>
+    <a class="cta rv" href="#demo">Посмотреть условия демо*<svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M13 1L19 7L13 13M19 7H1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#163BF1"/></svg></a>
+  </div>
+  <p class="fn">* Демо — 8 секунд вашего возможного будущего за 12–160 минут жизни. Время списывается только после вашего согласия.</p>
+</section>
+
+<style>
+.about{position:relative;height:calc(794*var(--u));background:var(--paper)}
+.big{margin:0;font:200 max(40px,calc(73.45*var(--u)))/.97 Inter,sans-serif;letter-spacing:-.08em;color:var(--blue)}
+.num{font:200 max(44px,calc(78.94*var(--u)))/.875 Inter,sans-serif;color:var(--blue2)}
+.about .big{left:calc(123*var(--u));top:calc(5*var(--u))}
+.about .num{left:calc(589*var(--u));top:calc(20*var(--u))}
+.about .sub{left:calc(307*var(--u));top:calc(160*var(--u));margin:0;font:300 max(15px,calc(20*var(--u)))/1 Inter,sans-serif;color:var(--blue2)}
+.media{left:calc(683*var(--u));top:0;width:calc(384*var(--u));height:calc(755*var(--u));overflow:hidden;background:#0739fb;cursor:pointer}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter 1.4s ease,transform 6s ease}
+.media .grain{opacity:.35;mix-blend-mode:overlay;transition:opacity 1.2s}
+.media .wash{position:absolute;inset:0;background:rgba(255,255,255,.38);mix-blend-mode:overlay;pointer-events:none}
+.media .dl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.media .lid{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 34% 46%,transparent 0,transparent var(--r,140%),#050505 calc(var(--r,140%) + 8%));transition:--r 1.6s}
+.media .say{position:absolute;left:12%;right:12%;top:46%;transform:translateY(-50%);text-align:center;color:#fff;font:200 max(15px,calc(22*var(--u)))/1.15 Inter,sans-serif;opacity:0;transition:opacity 1s .6s}
+.media .chip{position:absolute;left:14px;top:14px;padding:6px 11px;border-radius:99px;background:rgba(16,16,16,.55);backdrop-filter:blur(6px);color:#fff;font:400 11px/1 Inter,sans-serif;letter-spacing:.02em;transition:opacity .5s}
+.media.noise video{filter:contrast(1.15) saturate(1.3) blur(.4px);animation:jit .18s steps(2) infinite}
+.media.noise .grain{opacity:.75}
+@keyframes jit{50%{transform:translate(1.5px,-1px) scale(1.01)}}
+.media.on video{filter:brightness(.55) blur(1px);transform:scale(1.06)}.media.on .grain{opacity:.12}.media.on .say{opacity:1}
+@property --r{syntax:'<percentage>';inherits:false;initial-value:140%}
+.media.on .lid{--r:30%}
+.about .ttl{left:calc(1089*var(--u));top:calc(32*var(--u));width:calc(310*var(--u));margin:0;font:300 max(24px,calc(42.25*var(--u)))/.995 Inter,sans-serif;color:var(--blue)}
+.about .txt{left:calc(1089*var(--u));top:calc(194*var(--u));width:calc(291*var(--u));font:300 max(15px,calc(20*var(--u)))/.995 Inter,sans-serif;color:var(--blue2)}
+.about .txt p{margin:0 0 1em}
+.about .hint{margin-top:2em;font-size:max(12px,calc(14*var(--u)));opacity:.7}
+@media(max-width:900px){.about{height:auto;padding:48px 20px;display:grid;gap:22px}.about>.abs{position:relative;left:auto;top:auto;width:auto}.about .num{order:-1}.media{height:auto;aspect-ratio:384/755;max-height:80svh;width:100%!important}}
+</style>
+<section class="about" id="about">
+  <h2 class="big abs rv">проект<br>SPOILER</h2>
+  <div class="num abs rv" aria-hidden="true">01</div>
+  <p class="sub abs rv">время узнать,<br>что будет дальше</p>
+  <div class="media abs" id="mask" role="button" tabindex="0" aria-label="Показать, что меняется, когда надеваешь маску">
+    <video autoplay muted loop playsinline preload="metadata" poster="media/mask-poster.jpg"><source src="media/mask.mp4" type="video/mp4"></video>
+    <div class="wash"></div>
+    <div class="grain"></div>
+    <svg class="dl" viewBox="0 0 384 755" preserveAspectRatio="none" aria-hidden="true"><g stroke="rgba(255,255,255,.3)" stroke-dasharray="15 15" fill="none"><path d="M229 0V755M0 322H384M0 420H384"/></g></svg>
+    <div class="lid"></div>
+    <p class="say" id="say"></p>
+    <span class="chip" id="chip">снаружи: шум вариантов</span>
+  </div>
+  <h2 class="ttl abs rv">УСТРОЙСТВО ПРОСМОТРА БУДУЩЕГО</h2>
+  <div class="txt abs rv">
+    <p>Маска для просмотра возможного будущего. Наденьте её и выберите один из трёх вопросов, чтобы увидеть, к чему приведёт ваше решение&nbsp;&gt;</p>
+    <p>Ответ появится в виде короткого видео.</p>
+    <p>Каждый просмотр стоит одного дня или года вашей жизни — цена указана до запуска</p>
+    <p class="hint">Нажмите на маску, чтобы надеть её ещё раз.</p>
+  </div>
+</section>
+
+<style>
+.scheme{position:relative;height:calc(928*var(--u));overflow:hidden;background:var(--paper)}
+.scheme::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(220*var(--u));min-height:90px;background:linear-gradient(180deg,rgba(244,245,241,0),var(--paper) 85%);pointer-events:none;z-index:1}
+.scheme .leg,.scheme .big,.scheme .num{z-index:2}
+.band{position:absolute;left:0;top:calc(25*var(--u));width:calc(83*var(--u));height:calc(903*var(--u));background:rgba(255,255,255,.38);mix-blend-mode:overlay}
+.dia{position:absolute;left:0;top:0;width:calc(760*var(--u));aspect-ratio:760/928;container-type:inline-size}
+.dia>svg,.dia>.lay{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.z{transition:opacity .4s,filter .4s}
+.scheme[data-h] .z{opacity:.18}.scheme[data-h=near] .z-near,.scheme[data-h=fade] .z-fade,.scheme[data-h=edge] .z-edge,.scheme[data-h] .z-core{opacity:1}
+.scheme[data-h=near] .z-near,.scheme[data-h=fade] .z-fade,.scheme[data-h=edge] .z-edge{filter:drop-shadow(0 0 6px #5f7dff)}
+.sw{transform-box:view-box;transform-origin:98px 672px;animation:spin 14s linear infinite}
+.fd{transform-box:view-box;transform-origin:98px 672px;animation:spin 70s linear infinite reverse,fog 5.3s steps(1) infinite}
+@keyframes fog{0%{opacity:1}13%{opacity:.35}17%{opacity:.9}41%{opacity:.5}44%{opacity:1}68%{opacity:.25}71%{opacity:.85}88%{opacity:.55}}
+.orb{transform-box:view-box;transform-origin:349.5px 381.5px;animation:spin 7s linear infinite}
+.beam{animation:beam 4.5s ease-in-out infinite alternate}
+@keyframes beam{from{opacity:.05}to{opacity:.32}}
+.ndl{animation:ndl 2.6s ease-in-out infinite}
+@keyframes ndl{0%,100%{opacity:.55}50%{opacity:1}}
+.blob{animation:blob 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes blob{to{transform:scale(1.25);opacity:.6}}
+.ring{position:absolute;left:calc(-71/760*100%);top:calc(503/928*100%);width:calc(337/760*100%);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#0b0b0b,#f4f5f1 30%,#cfd2cc 42%,#0b0b0b 66%,#1d1d1d 80%,#0b0b0b);-webkit-mask:radial-gradient(circle closest-side,transparent 0 74%,#000 75.5% 97%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 0 74%,#000 75.5% 97%,transparent 100%);animation:spin 9s linear infinite}
+.disk{position:absolute;left:calc(-29/760*100%);top:calc(545/928*100%);width:calc(253/760*100%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2a50ff,var(--blue) 60%);box-shadow:0 0 60px 10px rgba(22,59,241,.35);animation:core 3.2s ease-in-out infinite}
+@keyframes core{50%{box-shadow:0 0 90px 22px rgba(22,59,241,.5)}}
+.tag{position:absolute;display:flex;align-items:center;gap:.6em;padding:0 .8em;height:calc(37/760*100cqw);border-radius:99px;background:var(--blue);color:#fff;font:200 calc(18/760*100cqw)/1 Inter,sans-serif;white-space:nowrap;cursor:default;transition:transform .3s,box-shadow .3s}
+.tag:hover,.tag:focus-visible{transform:translateY(-2px);box-shadow:0 0 24px rgba(22,59,241,.6);outline:none}
+.tag svg{width:.95em;height:auto;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+.plab{position:absolute;left:calc(27/760*100%);top:calc(642/928*100%);color:#fff;font:200 calc(18/760*100cqw)/1 Inter,sans-serif}
+.price{position:absolute;left:calc(145/760*100%);top:calc(672/928*100%);height:calc(45/760*100cqw);padding:0 1.1em 0 1.7em;display:flex;align-items:center;border-radius:99px;background:#191919;color:#fff;font:400 calc(26/760*100cqw)/1 Inter,sans-serif;white-space:nowrap;box-shadow:0 0 0 rgba(22,59,241,0);animation:pp 3.2s ease-in-out infinite}
+@keyframes pp{50%{box-shadow:0 0 26px rgba(22,59,241,.55)}}
+.dia .parr{position:absolute;left:calc(100/760*100%);top:calc(681/928*100%);width:calc(56/760*100%);height:auto}
+.scheme .big{left:calc(745*var(--u));top:calc(60*var(--u))}
+.scheme .num{left:calc(1290*var(--u));top:calc(160*var(--u))}
+.leg{left:calc(745*var(--u));top:calc(280*var(--u));width:calc(620*var(--u));display:grid;gap:calc(36*var(--u))}
+.cap{margin:0 0 14px;font:400 13px/1 Inter,sans-serif;letter-spacing:.08em}
+.qq{margin:0 0 14px;font:200 max(24px,calc(34*var(--u)))/1.1 Inter,sans-serif}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;padding:9px 0;cursor:default;transition:transform .3s}
+.row:hover,.row:focus-visible{transform:translateX(6px);outline:none}
+.row svg{margin-top:calc(.55em + 2px);font-size:max(20px,calc(28*var(--u)))}
+.row b{display:block;font:300 max(20px,calc(28*var(--u)))/1.1 Inter,sans-serif;letter-spacing:-.01em}
+.row span{display:block;margin-top:6px;font:300 max(15px,calc(18*var(--u)))/1.25 Inter,sans-serif;opacity:.6}
+.verdict{display:inline-block;margin:0;padding:16px 24px;border-radius:24px;background:var(--blue);color:#fff;font:300 max(16px,calc(20*var(--u)))/1.25 Inter,sans-serif;box-shadow:0 0 0 rgba(22,59,241,0);animation:pp 3.2s ease-in-out infinite}
+@media(max-width:900px){.scheme{height:auto;padding:40px 20px 48px;display:flex;flex-direction:column;gap:24px}.scheme>.abs{position:relative;left:auto;top:auto;width:auto}.dia{position:relative;width:calc(100% + 20px);margin-left:-20px;overflow:hidden}.band{display:none}.scheme .num{align-self:flex-end;margin-top:-10px}}
+</style>
+<section class="scheme" id="scheme" aria-label="Состав будущего">
+  <div class="band" aria-hidden="true"></div>
+  <div class="dia" aria-hidden="true">
+    <svg viewBox="0 0 760 928">
+      <defs>
+        <radialGradient id="bg1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="matrix(-18.972 -499.556 455.587 -106.433 272.722 621.588)"><stop stop-color="#163BF1"/><stop offset="1" stop-color="#F4F5F1"/></radialGradient>
+        <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+        <filter id="bl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+        <filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <path id="bm" d="M497.17 0C497.17 340.51 358.75 1273.49 221.46 1273.49C84.17 1273.49 0 340.51 0 0C0 0 103.45 511.6 248.58 511.6C393.71 511.6 503.84 25.04 497.17 0Z"/>
+      </defs>
+      <g class="z z-near" transform="matrix(.7368 .6761 -.6761 .7368 353.178 14.719)">
+        <use href="#bm" fill="url(#bg1)"/>
+        <use class="beam" href="#bm" fill="#163BF1" filter="url(#bl)" opacity=".2"/>
+      </g>
+    </svg>
+    <div class="ring z z-core"></div>
+    <div class="disk z z-core"></div>
+    <svg viewBox="0 0 760 928">
+      <g class="z z-edge"><circle cx="98" cy="672" r="620" fill="none" stroke="#0636FA" stroke-width="9"/>
+        <circle class="sw" cx="98" cy="672" r="620" fill="none" stroke="#9fb3ff" stroke-width="9" stroke-dasharray="260 3636" stroke-linecap="round" filter="url(#gw)"/></g>
+      <g class="z z-fade"><circle class="fd" cx="98" cy="672" r="464" fill="none" stroke="#0636FA" stroke-dasharray="4 10"/></g>
+      <g class="z z-near"><circle cx="349.5" cy="381.5" r="235.5" fill="none" stroke="#0636FA" stroke-width="1.5"/>
+        <g class="orb"><circle cx="349.5" cy="146" r="5" fill="#163BF1" filter="url(#gw)"/></g>
+        <ellipse class="ndl" transform="matrix(-.7081 .7061 .7061 .7081 549.16 200.47)" cx="234.9" cy="2.63" rx="234.9" ry="2.63" fill="#163BF1" filter="url(#bl2)"/></g>
+    </svg>
+    <div class="lay">
+      <span class="tag z z-edge" data-z="edge" tabindex="0" style="left:calc(59/760*100%);top:calc(65/928*100%)">ещё не возникло · маска молчит<svg viewBox="0 0 19 20" fill="none"><path d="M18 11L9.3 19.5L.5 11M9.3 19.5V.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="tag z z-fade" data-z="fade" tabindex="0" style="left:calc(149/760*100%);top:calc(210/928*100%)">дальше видимость падает<svg viewBox="0 0 19 20" fill="none"><path d="M18 11L9.3 19.5L.5 11M9.3 19.5V.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="tag z z-near" data-z="near" tabindex="0" style="left:calc(372/760*100%);top:calc(470/928*100%)">развилка видна ясно<svg viewBox="0 0 19 20" fill="none"><path d="M18 11L9.3 19.5L.5 11M9.3 19.5V.5" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="plab z z-core">цена ответа</span>
+      <span class="price z z-core">38 мин жизни</span>
+      <svg class="parr z z-core" viewBox="0 0 56 27" fill="none"><path d="M42.3 1.5L54 13.5L42.3 25.5M54 13.5H1.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"/></svg>
+    </div>
+  </div>
+  <h2 class="big abs rv">состав будущего</h2>
+  <div class="num abs rv" aria-hidden="true">02</div>
+  <div class="leg abs rv">
+    <div><p class="cap">ТЫ ВЫБИРАЕШЬ СЕЙЧАС</p><p class="qq">«Что будет, если я решусь?»</p></div>
+    <div><p class="cap">ЧТО ВИДИТ МАСКА</p>
+      <div class="row" data-z="near" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-width="1.5"/></svg><div><b>Ближайшая развилка</b><span>Оба продолжения видны ясно — это и есть 8 секунд демо.</span></div></div>
+      <div class="row" data-z="fade" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-dasharray="4 10"/></svg><div><b>Дальше видимость падает</b><span>Картинка мерцает и распадается.</span></div></div>
+      <div class="row" data-z="edge" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-width="9"/></svg><div><b>Граница</b><span>За ней возможностей ещё нет — о них маска ничего не может сказать.</span></div></div>
+    </div>
+    <div><p class="verdict">Какой вариант выбрать — решаешь ты: после просмотра или вместо него.</p></div>
+  </div>
+</section>
+
+<style>
+.demo{position:relative;padding:calc(40*var(--u)) calc(123*var(--u)) calc(110*var(--u));background:var(--paper)}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:calc(50*var(--u))}
+.dgrid{display:grid;grid-template-columns:minmax(0,520px) minmax(0,690px);justify-content:space-between;gap:40px;align-items:start}
+.path{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.path li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;padding:20px 24px;border:1px solid var(--blue);border-radius:22px;cursor:default;transition:opacity .4s,background .4s,border-color .4s,box-shadow .4s}
+.path li:hover,.path li:focus-visible{background:#fff;border-color:var(--blue);box-shadow:0 18px 40px -24px rgba(22,59,241,.5);outline:none}
+.path .sn{font:400 14px/1.9 Inter,sans-serif;letter-spacing:.08em}
+.path b{display:block;font:300 max(18px,calc(24*var(--u)))/1.15 Inter,sans-serif}
+.sd{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .45s}
+.sd>span{min-height:0;overflow:hidden}
+.sd>span>span{display:block;padding-top:8px;font:300 16px/1.35 Inter,sans-serif;color:var(--blue2)}
+.path li:hover .sd,.path li:focus-visible .sd{grid-template-rows:1fr;opacity:.8}
+@media(hover:none){.sd{grid-template-rows:1fr;opacity:.8}}
+.card{position:relative;padding:32px 44px;border-radius:28px;background:#101010;color:#fff;display:grid;gap:20px;overflow:hidden;box-shadow:0 30px 80px -30px rgba(22,59,241,.45)}
+.card{background:linear-gradient(125deg,#040824,#0a1a7a 28%,#163BF1 50%,#071360 72%,#040824);background-size:320% 320%;animation:grad 14s ease-in-out infinite}
+.card::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(22,59,241,.55),transparent 40%),radial-gradient(circle at 75% 70%,rgba(4,8,36,.8),transparent 45%);animation:orbit 18s linear infinite;pointer-events:none}
+.card>*{position:relative}
+@keyframes grad{0%,100%{background-position:0% 30%}50%{background-position:100% 70%}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.card .grain{position:absolute;opacity:.06;mix-blend-mode:screen}
+.card .btn.p{background:#fff;color:var(--blue);border-color:#fff}.card .btn.p:hover{background:#fff;box-shadow:0 0 30px rgba(255,255,255,.55)}
+.k{margin:0 0 8px;font:400 12px/1 Inter,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+.v{margin:0;font:300 21px/1.18 Inter,sans-serif}
+.pr{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pr strong{font:200 64px/1 Inter,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.pr span{font:300 22px/1 Inter,sans-serif;color:rgba(255,255,255,.6)}
+.sm{margin:6px 0 0;font:300 14px/1.25 Inter,sans-serif;color:rgba(255,255,255,.5)}
+.acts{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{min-height:56px;padding:0 26px;border-radius:322px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:400 18px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,box-shadow .3s,opacity .3s}
+.btn.p{background:var(--blue);border-color:var(--blue)}.btn.p:hover{box-shadow:0 0 30px rgba(22,59,241,.8)}
+.btn:hover{background-color:rgba(255,255,255,.08)}.btn.p:hover{background:#2a4dff}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn[disabled]{opacity:.55;cursor:default;box-shadow:none}
+.status{margin:0;font:300 14px/1.3 Inter,sans-serif;color:rgba(255,255,255,.6)}
+.bar{height:3px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#163BF1,#9fb3ff);box-shadow:0 0 12px #163BF1}
+.card.cd .pr strong{animation:flick 1s infinite}
+.screen{display:none;height:120px;border-radius:14px;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 50%,#1e3cff 0,#0b0b0b 70%)}
+.screen p{position:absolute;inset:auto 16px 14px;margin:0;font:200 18px/1.2 Inter,sans-serif}
+.screen .grain{opacity:.4}
+.card.play .screen{display:block;animation:fadein .6s}
+@keyframes fadein{from{opacity:0}}
+.foot{position:absolute;left:calc(123*var(--u));bottom:24px;margin:0;font:400 12px/1.3 Inter,sans-serif;opacity:.6}
+@media(max-width:900px){.demo{padding:44px 20px 64px}.dhead{flex-direction:column-reverse;gap:6px;margin-bottom:24px}.dhead .num{align-self:flex-end}.dgrid{grid-template-columns:1fr;gap:24px}.card{padding:26px 22px}.pr strong{font-size:52px}}
+</style>
+<section class="demo" id="demo" aria-label="Условия демо">
+  <div class="dhead"><h2 class="big rv">условия демо</h2><div class="num rv" aria-hidden="true">03</div></div>
+  <div class="dgrid">
+  <ol class="path rv" id="path">
+    <li tabindex="0"><span class="sn">01</span><div><b>Мне предстоит выбор</b><span class="sd"><span><span>Решение, которое трудно отменить: уйти или остаться, сказать или промолчать.</span></span></span></div></li>
+    <li tabindex="0"><span class="sn">02</span><div><b>Я надеваю маску</b><span class="sd"><span><span>Шум снаружи гаснет. Маска считывает только того, кто её надел, — и ждёт вопрос.</span></span></span></div></li>
+    <li tabindex="0" class="on"><span class="sn">03</span><div><b>Маска показывает цену — в минутах моей жизни</b><span class="sd"><span><span>Ещё до запуска: сумма с единицами и то, что ты увидишь за 8 секунд.</span></span></span></div></li>
+    <li tabindex="0" class="on"><span class="sn">04</span><div><b>Я соглашаюсь — или снимаю маску</b><span class="sd"><span><span>После согласия есть 5 секунд на отмену. Снял маску до запуска — ничего не списано.</span></span></span></div></li>
+  </ol>
+  <div class="card rv" id="card">
+    <div class="grain" aria-hidden="true"></div>
+    <p class="k" style="margin:0">УСЛОВИЯ ПРОСМОТРА</p>
+    <div><p class="k">ЧЬЁ БУДУЩЕЕ</p><p class="v">Твоё. Маска показывает продолжение жизни того, кто её надел.</p></div>
+    <div><p class="k">ТВОЙ ВОПРОС</p><p class="v">«Что будет, если я решусь?»</p></div>
+    <div><p class="k">ЧТО ТЫ УВИДИШЬ</p><p class="v">8 секунд — одно из возможных продолжений у ближайшей развилки. Дальше маска не заглядывает.</p></div>
+    <div><p class="k" id="plab">ЦЕНА ПРОСМОТРА</p><div class="pr"><strong id="pv">38 минут</strong><span id="pu">твоей жизни</span></div><p class="sm" id="psm">сумма для этого вопроса · в демо — от 12 до 160 минут</p></div>
+    <div class="screen" id="scr"><div class="grain"></div><p id="scrt">ближайшая развилка · видно ясно</p></div>
+    <div class="bar" id="bar"><i id="bari"></i></div>
+    <div class="acts"><button class="btn p" id="yes" type="button">Отдать 38 минут и смотреть</button><button class="btn" id="no" type="button">Снять маску</button></div>
+    <p class="status" id="st" aria-live="polite">Снять маску — бесплатно, пока ты не нажал «Отдать». После нажатия есть 5 секунд, чтобы передумать: снимешь маску — списание отменится. Потом время уходит, и видео начинается.</p>
+  </div>
+  </div>
+</section>
+
+<style>
+.sec{position:relative;padding:calc(60*var(--u)) calc(123*var(--u)) calc(110*var(--u));background:var(--paper)}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:calc(36*var(--u))}
+.shead .num{margin-right:calc(-1*var(--u))}
+.intro{max-width:620px;margin:0 0 calc(56*var(--u));font:300 max(17px,calc(22*var(--u)))/1.2 Inter,sans-serif;color:var(--blue2)}
+@media(max-width:900px){.sec{padding:48px 20px 64px}.shead{flex-direction:column-reverse;gap:6px}.shead .num{align-self:flex-end}}
+/* каталог */
+.track{position:relative;height:40px;margin:0 0 18px}
+.track svg{width:100%;height:12px;display:block;overflow:visible}
+.track .lbl{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:10px;font:400 13px/1 Inter,sans-serif;letter-spacing:.06em}
+.track .lbl span:nth-child(2){text-align:center}.track .lbl span:nth-child(3){text-align:right}
+.trk-dot{animation:trk 6s ease-in-out infinite}
+@keyframes trk{0%{transform:translateX(0)}100%{transform:translateX(100%)}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.qc{position:relative;display:flex;flex-direction:column;gap:18px;padding:28px 28px 26px;border:1px solid var(--blue);border-radius:28px;min-height:430px;overflow:hidden;transition:transform .4s,box-shadow .4s}
+.qc:hover{transform:translateY(-6px);box-shadow:0 26px 60px -30px rgba(22,59,241,.55)}
+.qc h3{margin:0;font:200 max(26px,calc(36*var(--u)))/1.05 Inter,sans-serif;letter-spacing:-.04em}
+.qc .k{color:inherit;opacity:.6}
+.qc .see{margin:0;font:300 17px/1.25 Inter,sans-serif}
+.qc .cost{margin-top:auto}
+.qc .cost b{display:block;font:200 56px/1 Inter,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.qc .cost span{font:300 15px/1.3 Inter,sans-serif;opacity:.7}
+.qc button{align-self:flex-start;min-height:50px;padding:0 22px;border-radius:322px;border:1px solid currentColor;background:none;color:inherit;font:400 16px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.qc button:hover,.qc button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.qc button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.qc.far{background:#101010;color:#fff;border-color:#101010}
+.qc.far h3{animation:fog 5.3s steps(1) infinite}
+.qc.far .grain{opacity:.08;mix-blend-mode:screen}
+.qc.far::before{content:"";position:absolute;z-index:0;right:-150px;bottom:-150px;width:300px;height:300px;border-radius:50%;border:2px solid var(--blue);filter:drop-shadow(0 0 10px #163BF1);opacity:.85;pointer-events:none}
+.qc.far>*:not(.grain){position:relative;z-index:1}
+.qc.far button[aria-pressed=true],.qc.far button:hover{background:#fff;color:#101010;border-color:#fff}
+.catnote{margin:22px 0 0;font:300 15px/1.3 Inter,sans-serif;opacity:.75}
+.track em{font-style:normal}
+@media(max-width:900px){.cards{grid-template-columns:1fr}.qc{min-height:0}.track em{display:none}}
+/* правила */
+.rules{background:#101010;color:#fff;overflow:hidden}
+.rules .big,.rules .num{color:#fff}
+.rules .bgr{position:absolute;right:-20%;top:-30%;width:90%;aspect-ratio:1;pointer-events:none;opacity:.35}
+.rules .bgr circle{transform-box:fill-box;transform-origin:center}
+.rules .grain{opacity:.05;mix-blend-mode:screen}
+.rl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.2)}
+.rl li{padding:28px 28px 34px;border-bottom:1px solid rgba(255,255,255,.2);counter-increment:r}
+.rl li:not(:nth-child(3n+1)){border-left:1px solid rgba(255,255,255,.2)}
+.rl li::before{content:counter(r);display:block;margin-bottom:22px;font:400 13px/1 Inter,sans-serif;letter-spacing:.08em;color:#7f97ff}
+.rl h3{margin:0 0 10px;font:200 max(24px,calc(30*var(--u)))/1.1 Inter,sans-serif;letter-spacing:-.03em}
+.rl p{margin:0;font:300 16px/1.35 Inter,sans-serif;color:rgba(255,255,255,.68)}
+.rl li{transition:background .4s}.rl li:hover{background:linear-gradient(180deg,rgba(22,59,241,.18),transparent)}
+@media(max-width:900px){.rl{grid-template-columns:1fr}.rl li,.rl li:not(:nth-child(3n+1)){padding:24px 16px;border-left:0}}
+/* FAQ */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:calc(60*var(--u))}
+.faq .side{font:300 max(17px,calc(22*var(--u)))/1.2 Inter,sans-serif;color:var(--blue2)}
+.faq .side p{margin:0 0 1em}
+.faq .side a{border-bottom:1px solid currentColor}
+.fq{border-top:1px solid var(--blue)}
+.fq details{border-bottom:1px solid var(--blue)}
+.fq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;cursor:pointer;font:200 max(21px,calc(28*var(--u)))/1.15 Inter,sans-serif;letter-spacing:-.02em}
+.fq summary::-webkit-details-marker{display:none}
+.fq summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.fq summary i{flex:none;position:relative;width:22px;height:22px;transition:transform .4s}
+.fq summary i::before,.fq summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;background:currentColor}
+.fq summary i::after{transform:rotate(90deg)}
+.fq details.show summary i{transform:rotate(45deg)}
+.fq .a{overflow:hidden;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.fq details.show .a{grid-template-rows:1fr}
+.fq .a>div{min-height:0}
+.fq .a p{margin:0 0 24px;max-width:640px;font:300 18px/1.35 Inter,sans-serif;color:var(--blue2)}
+@media(max-width:900px){.faq{grid-template-columns:1fr;gap:28px}}
+/* подвал */
+.ft{position:relative;background:#101010;color:#fff;padding:calc(70*var(--u)) calc(123*var(--u)) 28px;overflow:hidden}
+.ft .grain{opacity:.05;mix-blend-mode:screen}
+.fcols{position:relative;display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:32px;padding-bottom:calc(70*var(--u))}
+.fcols h4{margin:0 0 16px;font:400 12px/1 Inter,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.5)}
+.fcols ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.fcols a{font:300 17px/1.2 Inter,sans-serif;transition:color .3s}.fcols a:hover{color:#7f97ff}
+.fcols .say{margin:0;font:200 max(24px,calc(30*var(--u)))/1.1 Inter,sans-serif;letter-spacing:-.03em}
+.clock b{display:block;margin:6px 0 8px;font:200 48px/1 Inter,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.clock p{margin:0;font:300 15px/1.3 Inter,sans-serif;color:rgba(255,255,255,.6)}
+.fword{position:relative;display:block;width:100%;height:auto;margin:0 0 calc(40*var(--u));overflow:visible}
+.fword .torch{animation:torch 5s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes torch{0%{transform:translateX(150px)}80%,100%{transform:translateX(-50px)}}
+.fword .eye{transform-box:fill-box;transform-origin:center;animation:blink 7s infinite}
+.fine{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.2);font:400 13px/1.35 Inter,sans-serif;color:rgba(255,255,255,.55)}
+.fine p{margin:0;max-width:640px}
+.fine a{color:#fff}
+@media(max-width:900px){.ft{padding:44px 20px 24px}.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child,.fcols .clock{grid-column:1/-1}}
+</style>
+
+<section class="sec" id="catalog" aria-label="Каталог вопросов">
+  <div class="shead"><h2 class="big rv">каталог вопросов</h2><div class="num rv" aria-hidden="true">04</div></div>
+  <p class="intro rv">Один сеанс — один вопрос. Чем дальше вопрос заглядывает, тем больше времени он стоит: смотреть далеко — значит отдавать больше.</p>
+  <div class="track rv" aria-hidden="true">
+    <svg viewBox="0 0 1000 12" preserveAspectRatio="none"><path d="M0 6H333" stroke="#163BF1" stroke-width="1.5"/><path d="M333 6H666" stroke="#163BF1" stroke-dasharray="4 10"/><path d="M666 6H1000" stroke="#163BF1" stroke-width="9"/></svg>
+    <div class="lbl"><span>близко<em> · видно ясно</em></span><span>дальше<em> · видимость падает</em></span><span>у границы<em> · почти ничего</em></span></div>
+  </div>
+  <div class="cards">
+    <article class="qc rv">
+      <p class="k">БЛИЖАЙШЕЕ БУДУЩЕЕ</p>
+      <h3>«Что будет, если я&nbsp;решусь?»</h3>
+      <p class="see">Ближайшая развилка, вариант «решиться». Оба продолжения видны ясно.</p>
+      <div class="cost"><b>1 день</b></div>
+      <button type="button" data-q="1" aria-pressed="false">В корзину</button>
+    </article>
+    <article class="qc rv">
+      <p class="k">ДАЛЬНЕЕ БУДУЩЕЕ</p>
+      <h3>«Что будет, если я оставлю всё как&nbsp;есть?»</h3>
+      <p class="see">Вариант «не менять ничего» — дальше от развилки. Видимость начинает падать.</p>
+      <div class="cost"><b>1 день</b></div>
+      <button type="button" data-q="2" aria-pressed="false">В корзину</button>
+    </article>
+    <article class="qc far rv">
+      <div class="grain" aria-hidden="true"></div>
+      <p class="k">ДАЛЁКОЕ БУДУЩЕЕ</p>
+      <h3>«О чём я&nbsp;пожалею?»</h3>
+      <p class="see">Заглядывает к самой границе: картинка мерцает и распадается. Самый дорогой вопрос.</p>
+      <div class="cost"><b>1 год</b></div>
+      <button type="button" data-q="3" aria-pressed="false">В корзину</button>
+    </article>
+  </div>
+</section>
+
+<section class="sec rules" id="rules" aria-label="Правила просмотра">
+  <svg class="bgr" viewBox="0 0 1000 1000" aria-hidden="true"><g fill="none" stroke="#163BF1"><circle class="spin" cx="500" cy="500" r="490" stroke-dasharray="4 12"/><circle class="spin r" cx="500" cy="500" r="360" stroke-dasharray="8 8" stroke="rgba(255,255,255,.35)"/><circle cx="500" cy="500" r="220" stroke-width="1.5"/></g></svg>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="shead" style="position:relative"><h2 class="big rv">правила просмотра</h2><div class="num rv" aria-hidden="true">05</div></div>
+  <ol class="rl">
+    <li class="rv"><h3>Только своё будущее</h3><p>Маска показывает продолжение жизни того, кто её надел. Чужое будущее она не показывает.</p></li>
+    <li class="rv"><h3>Один вопрос за сеанс</h3><p>Чтобы спросить ещё, маску нужно снять и надеть снова — и снова увидеть цену.</p></li>
+    <li class="rv"><h3>Возможное, а не неизбежное</h3><p>Видео — одно из продолжений у ближайшей развилки. Другие остаются возможны.</p></li>
+    <li class="rv"><h3>Цена — до запуска</h3><p>Сумма всегда указана в минутах, днях или годах жизни. Без нажатия ▶ ничего не списывается.</p></li>
+    <li class="rv"><h3>Время не возвращается</h3><p>Списанное время нельзя вернуть, отложить или передать другому человеку.</p></li>
+    <li class="rv"><h3>Решение — твоё</h3><p>Маска не советует и не выбирает. Обо всём, что за границей, она молчит.</p></li>
+  </ol>
+</section>
+
+<section class="sec" id="faq" aria-label="Вопросы и ответы">
+  <div class="shead"><h2 class="big rv">вопросы</h2><div class="num rv" aria-hidden="true">06</div></div>
+  <div class="faq">
+    <div class="side rv"><p>Здесь — то, что обычно спрашивают перед первым сеансом.</p><p>Условия демо и цену конкретного вопроса маска показывает до запуска — <a href="#demo">посмотреть условия</a>.</p></div>
+    <div class="fq rv">
+      <details><summary>Почему проект называется SPOILER?<i></i></summary><div class="a"><div><p>Спойлер — знание продолжения раньше времени. Мы не скрываем: увиденное может изменить то, как ты проживёшь свою историю. Поэтому решать, хочешь ли знать, — тебе.</p></div></div></details>
+      <details><summary>Это точно моё будущее?<i></i></summary><div class="a"><div><p>Это одно из возможных продолжений у ближайшей развилки. Чем дальше от неё, тем хуже видно, а за границей маска ничего не знает.</p></div></div></details>
+      <details><summary>Когда списывается время?<i></i></summary><div class="a"><div><p>Только после нажатия ▶ и пяти секунд на отмену. «Посмотреть условия» и корзина ничего не списывают. Снять маску до запуска можно бесплатно.</p></div></div></details>
+      <details><summary>Чем платить?<i></i></summary><div class="a"><div><p>Временем своей жизни. При оплате через банковскую сферу времени {бсв} на первый заказ действует скидка 12 часов.</p></div></div></details>
+      <details><summary>Можно посмотреть будущее другого человека?<i></i></summary><div class="a"><div><p>Нет. Маска считывает только того, кто её надел, и показывает только его продолжение.</p></div></div></details>
+      <details><summary>Что, если мне не понравится увиденное?<i></i></summary><div class="a"><div><p>Видео — не приговор, а один из вариантов. Выбор остаётся за тобой — в том числе выбор вообще не смотреть.</p></div></div></details>
+    </div>
+  </div>
+</section>
+
+<footer class="ft" aria-label="Подвал">
+  <div class="grain" aria-hidden="true"></div>
+  <div class="fcols">
+    <div><p class="say">Перед трудным выбором — загляни по ту сторону «а если?». Или не заглядывай.</p></div>
+    <div><h4>РАЗДЕЛЫ</h4><ul><li><a href="#about">О проекте</a></li><li><a href="#scheme">Состав будущего</a></li><li><a href="#demo">Условия демо</a></li><li><a href="#catalog">Каталог вопросов</a></li></ul></div>
+    <div><h4>ПОМОЩЬ</h4><ul><li><a href="#rules">Правила просмотра</a></li><li><a href="#faq">Вопросы</a></li><li><a href="#catalog" id="fcart">Корзина · 0</a></li><li><a href="#top">Наверх ↑</a></li></ul></div>
+    <div class="clock"><h4>ТЫ НА ЭТОЙ СТРАНИЦЕ</h4><b id="clk">00:00</b><p>Это время бесплатно. Мы его не списываем.</p></div>
+  </div>
+  <div id="fword"></div>
+</footer>
+
+
+<script>
+{
+const msg='СПОЙЛЕР на первый заказ скидка 12 часов при покупке через банковскую сферу времени {бсв}';
+const tk=document.getElementById('tk'),tk2=document.getElementById('tk2');
+tk.innerHTML=tk2.innerHTML=Array(4).fill('<span>'+msg+'</span>').join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.hero')?i*0.12:0)+'s';io.observe(el)});
+
+// маска: что меняется, когда её надели
+const mask=document.getElementById('mask'),say=document.getElementById('say'),chip=document.getElementById('chip');
+const Q='«Что будет, если я решусь?»';let run=0,timers=[];
+function clear(){timers.forEach(clearTimeout);timers=[]}
+function wear(){
+  clear();const id=++run;say.textContent='';
+  mask.classList.remove('on');mask.classList.add('noise');chip.textContent='снаружи: шум вариантов';
+  timers.push(setTimeout(()=>{if(id!==run)return;mask.classList.remove('noise');mask.classList.add('on');chip.textContent='маска надета · тишина'},1800));
+  for(let i=0;i<=Q.length;i++)timers.push(setTimeout(()=>{if(id===run)say.textContent=Q.slice(0,i)},2600+i*55));
+  timers.push(setTimeout(()=>{if(id!==run)return;mask.classList.remove('on');chip.textContent='нажмите, чтобы надеть снова';say.textContent=''},8600));
+}
+const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){wear();mo.disconnect()}}),{threshold:.5});
+mo.observe(mask);
+mask.addEventListener('click',wear);mask.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();wear()}});
+
+// схема: подсветка зон
+const sch=document.getElementById('scheme');
+document.querySelectorAll('[data-z]').forEach(el=>{
+  const on=()=>sch.dataset.h=el.dataset.z,off=()=>delete sch.dataset.h;
+  el.addEventListener('mouseenter',on);el.addEventListener('mouseleave',off);el.addEventListener('focus',on);el.addEventListener('blur',off);
+});
+const dia=sch.querySelector('.dia');
+sch.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const r=sch.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dia.style.transform=`translate(${x*-14}px,${y*-10}px)`});
+sch.addEventListener('pointerleave',()=>dia.style.transform='');
+dia.style.transition='transform .6s ease-out';
+
+// условия демо: согласие, 5 секунд на отмену, 8 секунд просмотра
+const card=document.getElementById('card'),yes=document.getElementById('yes'),no=document.getElementById('no'),st=document.getElementById('st'),
+pv=document.getElementById('pv'),pu=document.getElementById('pu'),plab=document.getElementById('plab'),psm=document.getElementById('psm'),
+bar=document.getElementById('bar'),bari=document.getElementById('bari'),scrt=document.getElementById('scrt'),steps=document.querySelectorAll('#path li:not(.nt)');
+const base=st.textContent;let state='idle',t=null;
+function setSteps(a){steps.forEach((li,i)=>li.classList.toggle('on',a.includes(i+1)))}
+function reset(){clearInterval(t);state='idle';card.className='card rv in';yes.disabled=false;yes.textContent='Отдать 38 минут и смотреть';no.textContent='Снять маску';no.hidden=false;
+  plab.textContent='ЦЕНА ПРОСМОТРА';pv.textContent='38 минут';pu.textContent='твоей жизни';psm.textContent='сумма для этого вопроса · в демо — от 12 до 160 минут';st.textContent=base;bar.style.display='none';bari.style.width='0';setSteps([3,4])}
+yes.addEventListener('click',()=>{
+  if(state==='idle'){state='cd';card.classList.add('cd');setSteps([4]);let n=5;yes.disabled=true;no.textContent='Снять маску — отменить';
+    const tickf=()=>{yes.textContent='Списание через '+n+' с';st.textContent='Ты согласился. Ещё '+n+' с можно передумать — сними маску, и ничего не спишется.'};tickf();
+    t=setInterval(()=>{n--;if(n>0)return tickf();clearInterval(t);play()},1000)}
+  else if(state==='done'){reset()}
+});
+function play(){state='play';card.classList.remove('cd');card.classList.add('play');no.hidden=true;yes.textContent='Идёт просмотр';
+  plab.textContent='СПИСАНО';pv.textContent='38 минут';pu.textContent='твоей жизни';psm.textContent='время ушло — его не вернуть';
+  bar.style.display='block';let s=0;const lines=['ближайшая развилка · видно ясно','вариант А — решиться','вариант Б — оставить как есть','дальше видимость падает…','…граница. дальше ничего'];
+  t=setInterval(()=>{s++;bari.style.width=(s/8*100)+'%';scrt.textContent=lines[Math.min(lines.length-1,Math.floor(s/8*lines.length))];st.textContent='Просмотр · 00:0'+(8-s);
+    if(s>=8){clearInterval(t);state='done';yes.disabled=false;yes.textContent='Начать заново';st.textContent='Просмотр окончен. Выбор по-прежнему за тобой.';setSteps([])}},1000)}
+no.addEventListener('click',()=>{
+  if(state==='idle'||state==='cd'){clearInterval(t);state='done';card.classList.remove('cd');yes.disabled=false;yes.textContent='Надеть маску снова';no.hidden=true;
+    plab.textContent='ЦЕНА ПРОСМОТРА';pv.textContent='0 минут';psm.textContent='ничего не списано';st.textContent='Маска снята. Ты решаешь сам — без подсказки.';setSteps([4])}
+});
+// каталог: корзина ничего не списывает
+const cart=new Set(),cEls=[document.getElementById('cart'),document.getElementById('cart2')],fEl=document.getElementById('fcart');
+document.querySelectorAll('.qc button').forEach(b=>b.addEventListener('click',()=>{
+  const q=b.dataset.q;cart.has(q)?cart.delete(q):cart.add(q);const on=cart.has(q);
+  b.setAttribute('aria-pressed',on);b.textContent=on?'В корзине · убрать':'В корзину';
+  cEls.forEach(c=>{c.textContent=cart.size;c.hidden=!cart.size;c.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:500})});fEl.textContent='Корзина · '+cart.size;
+}));
+// вопросы: открыт один, соседний плавно закрывается
+const ds=[...document.querySelectorAll('.fq details')];
+function shut(d){if(!d.open)return;d.classList.remove('show');const id=d._t=(d._t||0)+1;setTimeout(()=>{if(d._t===id&&!d.classList.contains('show'))d.open=false},520)}
+ds.forEach(d=>d.querySelector('summary').addEventListener('click',e=>{e.preventDefault();
+  if(d.classList.contains('show'))return shut(d);
+  ds.forEach(o=>o!==d&&shut(o));d._t=(d._t||0)+1;d.open=true;requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add('show')))}));
+// меню на узких экранах
+const mb=document.getElementById('mb'),drop=document.getElementById('drop');
+mb.addEventListener('click',()=>{const o=drop.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Закрыть меню':'Открыть меню')});
+drop.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{drop.classList.remove('open');mb.setAttribute('aria-expanded',false);mb.setAttribute('aria-label','Открыть меню')}));
+const hdr=document.getElementById('hdr');addEventListener('scroll',()=>hdr.classList.toggle('sc',scrollY>40),{passive:true});
+// подвал: большой логотип и время на странице
+const src=document.querySelector('.logo svg'),letters=src.querySelector('g').innerHTML,eye=src.querySelector('.eye').outerHTML.replace('class="eye" ','');
+document.getElementById('fword').outerHTML=`<svg class="fword" viewBox="0 0 127 13" fill="none" aria-hidden="true"><defs>
+<radialGradient id="fl"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="fm" maskUnits="userSpaceOnUse" x="-60" y="-30" width="260" height="80"><rect class="torch" x="-18" y="-14" width="36" height="41" fill="url(#fl)"/></mask>
+<filter id="fg" x="-20%" y="-100%" width="140%" height="300%"><feGaussianBlur stdDeviation=".7" result="b"/><feFlood flood-color="#5f7dff"/><feComposite in2="b" operator="in" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="c"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g fill="#fff" opacity=".18">${letters}${eye}</g><g fill="#fff" mask="url(#fm)" filter="url(#fg)">${letters}${eye}</g></svg>`;
+const clk=document.getElementById('clk'),t0=Date.now();
+setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);clk.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
+// видео: если файла нет, остаётся постер
+document.querySelectorAll('video').forEach(v=>{v.addEventListener('error',()=>{},true);const p=v.play();if(p)p.catch(()=>{})});
+}
+</script>
+</body>
+</html>
