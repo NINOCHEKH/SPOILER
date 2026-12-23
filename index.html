@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPOILER — маска возможного будущего</title>
-<meta name="claude:search" content="Лендинг вымышленного устройства SPOILER — маски, которая перед трудным выбором показывает несколько секунд одного из возможных продолжений жизни за минуты, дни или год жизни. Тёмный первый экран с видео маски, анимированная схема развилки, тёмная сцена согласия с отсчётом, правила, которые складываются в стопку, каталог вопросов. Есть корзина на одну подписку и страница оформления с именем, фамилией, датой и временем рождения. Учебный проект в жанре design fiction.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="Лендинг вымышленного устройства SPOILER — маски, которая перед трудным выбором показывает несколько секунд одного из возможных продолжений жизни за минуты, дни или год жизни. Тёмный первый экран с видео маски, анимированная схема развилки, тёмная сцена согласия с отсчётом, правила, которые складываются в стопку, каталог вопросов. Есть корзина на один просмотр и страница оформления с именем, фамилией, датой и временем рождения. Учебный проект в жанре design fiction.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -74,6 +77,7 @@ a{color:inherit;text-decoration:none}
 <style>
 .hero{position:relative;height:calc(828*var(--u));min-height:520px;background:#101010;color:#fff;overflow:hidden;isolation:isolate}
 .hero .vbox{position:absolute;left:calc(4*var(--u));top:0;width:calc(1508*var(--u));height:100%;overflow:hidden;z-index:0;mix-blend-mode:difference;animation:breathe 16s ease-in-out infinite alternate;transform-origin:62% 55%}
+@media(min-width:901px){.hero .vbox{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 47%);mask-image:linear-gradient(90deg,transparent 0,transparent 38%,#000 47%)}}
 .hero .vid{position:absolute;left:-1.46%;top:-17.15%;width:130.84%;height:auto;display:block}
 @keyframes breathe{from{transform:scale(1)}to{transform:scale(1.045)}}
 .hero .grain{opacity:.07;z-index:3;mix-blend-mode:screen}
@@ -104,9 +108,10 @@ a{color:inherit;text-decoration:none}
 .cta svg{transition:transform .35s}.cta:hover{box-shadow:0 0 40px 6px rgba(22,59,241,.55)}.cta:hover svg{transform:translateX(6px)}
 .cta:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .fn{position:absolute;z-index:4;left:calc(129*var(--u));bottom:calc(22*var(--u));width:calc(470*var(--u));min-width:280px;margin:0;font:400 max(10.5px,calc(12*var(--u)))/1.15 Inter,sans-serif;color:#3C5AF1}
-@media(max-width:900px){.hero{height:auto;min-height:100svh;padding:120px 20px 28px;display:flex;flex-direction:column;justify-content:flex-end}
-.hero .vbox{left:0;top:56px;width:100%;height:60%;opacity:.85}.hero .vid{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,16,16,0) 20%,rgba(16,16,16,.9) 62%)}
+@media(max-width:900px){.hero{height:auto;min-height:100svh;padding:120px 20px 28px;display:flex;flex-direction:column;justify-content:flex-start}
+.hero .vbox{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;margin:0;opacity:1;-webkit-mask-image:none;mask-image:none}.hero .vid{position:absolute;inset:0;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.hero .hc{display:contents}.hero .hc>*{position:relative;z-index:4}.hero .lead,.hero .cta,.hero .fn{order:2}.hero .lead{margin-top:auto;padding-top:40px;font-size:20px;line-height:1.15}.hero .h1{font-size:clamp(44px,11.5vw,72px)}.hero .eb{font-size:13px;margin-bottom:16px}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(16,16,16,.55) 0,rgba(16,16,16,0) 35%,rgba(16,16,16,0) 55%,rgba(16,16,16,.75) 100%)}
 .hc,.fn{position:relative;left:auto;top:auto;bottom:auto;width:auto}.fn{margin-top:28px}.lead{width:auto;min-width:0}.cta{width:100%}}
 </style>
 <section class="hero" id="top" aria-label="Первый экран">
@@ -117,8 +122,8 @@ a{color:inherit;text-decoration:none}
     <g stroke="rgba(255,255,255,.3)" fill="none">
       <path d="M0 144H1512M0 615H1512" stroke-dasharray="15 15"/>
       <path d="M701 327H1288M491 723H1498" stroke-dasharray="5 5"/>
-      <circle class="spin" cx="832" cy="409" r="464" stroke-dasharray="8 8"/>
-      <circle class="spin r" cx="1157" cy="409" r="464" stroke-dasharray="8 8"/>
+      <circle class="spin" cx="1120" cy="409" r="464" stroke-dasharray="8 8"/>
+      <circle class="spin r" cx="1290" cy="409" r="464" stroke-dasharray="8 8"/>
     </g>
   </svg>
   <div class="scan" aria-hidden="true"></div>
@@ -127,21 +132,21 @@ a{color:inherit;text-decoration:none}
     <p class="eb rv">МАСКА ДЛЯ ПРОСМОТРА ВОЗМОЖНОГО БУДУЩЕГО</p>
     <h1 class="h1 rv"><span>Загляни</span><span>по ту сторону</span><span><span class="q" data-t="«а если?»">«а если?»</span></span></h1>
     <div class="lead rv">
-      <p>Тебе предстоит трудный выбор.<br>Надень маску — и перед решением<br>увидишь одно из возможных<br>продолжений своей жизни.</p>
+      <p>Тебе предстоит трудный выбор.<br>Надень маску — и перед решением<br>увидишь одно из возможных<br>продолжений своей жизни.</p>
       <p><span class="glow">Выбор всё равно останется за тобой.</span></p>
     </div>
     <a class="cta rv" href="#demo">Посмотреть условия демо*<svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M13 1L19 7L13 13M19 7H1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#163BF1"/></svg></a>
   </div>
-  <p class="fn">* Демо — 8 секунд вашего возможного будущего. Цена видна до запуска.</p>
+  <p class="fn">* Демо — 8 секунд твоего возможного будущего. Цена видна до запуска.</p>
 </section>
 
 <style>
 .about{position:relative;height:calc(794*var(--u));background:var(--paper)}
 .big{margin:0;font:200 max(40px,calc(73.45*var(--u)))/.97 Inter,sans-serif;letter-spacing:-.08em;color:var(--blue)}
 .num{font:200 max(44px,calc(78.94*var(--u)))/.875 Inter,sans-serif;color:var(--blue2)}
-.about .big{left:calc(123*var(--u));top:calc(5*var(--u))}
+.about .big{left:calc(123*var(--u));top:calc(5*var(--u));font-size:max(56px,calc(104*var(--u)))}
 .about .num{left:calc(589*var(--u));top:calc(20*var(--u))}
-.about .sub{left:calc(307*var(--u));top:calc(160*var(--u));margin:0;font:300 max(15px,calc(20*var(--u)))/1 Inter,sans-serif;color:var(--blue2)}
+.about .sub{left:calc(307*var(--u));top:calc(232*var(--u));margin:0;font:300 max(20px,calc(28*var(--u)))/1.05 Inter,sans-serif;color:var(--blue2)}
 .media{left:calc(683*var(--u));top:0;width:calc(384*var(--u));height:calc(755*var(--u));overflow:hidden;background:#1e1e1e}
 .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .media .grain{opacity:.35;mix-blend-mode:overlay;transition:opacity 1.2s}
@@ -160,7 +165,7 @@ a{color:inherit;text-decoration:none}
 .about .txt{left:calc(1089*var(--u));top:calc(194*var(--u));width:calc(291*var(--u));font:300 max(15px,calc(20*var(--u)))/.995 Inter,sans-serif;color:var(--blue2)}
 .about .txt p{margin:0 0 1em}
 .about .hint{margin-top:2em;font-size:max(12px,calc(14*var(--u)));opacity:.7}
-@media(max-width:900px){.about{height:auto;padding:48px 20px;display:grid;gap:22px}.about>.abs{position:relative;left:auto;top:auto;width:auto}.about .num{order:-1}.media{height:auto;aspect-ratio:384/755;max-height:80svh;width:100%!important}}
+@media(max-width:900px){.about{height:auto;padding:48px 20px;display:grid;gap:22px}.about>.abs{position:relative;left:auto;top:auto;width:auto}.about .num{order:-1}.media{height:auto;aspect-ratio:384/755;max-height:70svh;width:min(100%,300px)!important;justify-self:center}}
 </style>
 <section class="about" id="about">
   <h2 class="big abs rv">проект<br>SPOILER</h2>
@@ -172,7 +177,7 @@ a{color:inherit;text-decoration:none}
   </div>
   <h2 class="ttl abs rv">УСТРОЙСТВО ПРОСМОТРА БУДУЩЕГО</h2>
   <div class="txt abs rv">
-    <p>Маска для просмотра возможного будущего. Наденьте её и выберите один из трёх вопросов, чтобы увидеть, к чему приведёт ваше решение&nbsp;&gt;</p>
+    <p>Маска для просмотра возможного будущего. Надень её и выбери один из трёх вопросов, чтобы увидеть, к чему приведёт твоё решение&nbsp;&gt;</p>
     <p>Ответ появится в виде короткого видео.</p>
   </div>
 </section>
@@ -221,7 +226,7 @@ a{color:inherit;text-decoration:none}
   <div class="shead"><h2 class="big rv">из чего состоит маска</h2></div>
   <div class="agrid rv" id="agrid">
     <svg class="leads" id="leads" aria-hidden="true"></svg>
-    <div class="acol l"><div class="co" data-p="5"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd5" aria-label="05 — Верхний ремень">05</button><div class="acd" id="cd5" role="tooltip"><div><b>Верхний ремень</b><span>Проходит по макушке и держит вес визора, чтобы маска не съезжала на лицо во время просмотра.</span></div></div></div><div class="co" data-p="6"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd6" aria-label="06 — Затылочный ремень">06</button><div class="acd" id="cd6" role="tooltip"><div><b>Затылочный ремень</b><span>Фиксирует маску на затылке. Расстегнуть его — значит снять маску: самый быстрый способ отменить просмотр до списания.</span></div></div></div><div class="co" data-p="4"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd4" aria-label="04 — Прорези">04</button><div class="acd" id="cd4" role="tooltip"><div><b>Прорези</b><span>Три тонкие щели для воздуха и звука. Через них слышен тихий отсчёт — те самые 5 секунд, когда ещё можно передумать.</span></div></div></div></div>
+    <div class="acol l"><div class="co" data-p="5"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd5" aria-label="05 — Верхний ремень">05</button><div class="acd" id="cd5" role="tooltip"><div><b>Верхний ремень</b><span>Проходит по макушке и держит вес визора, чтобы маска не съезжала на лицо во время просмотра.</span></div></div></div><div class="co" data-p="6"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd6" aria-label="06 — Затылочный ремень">06</button><div class="acd" id="cd6" role="tooltip"><div><b>Затылочный ремень</b><span>Фиксирует маску на затылке. Расстегнуть его — значит снять маску: самый быстрый способ отменить просмотр до списания.</span></div></div></div><div class="co" data-p="4"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd4" aria-label="04 — Прорези">04</button><div class="acd" id="cd4" role="tooltip"><div><b>Прорези</b><span>Три тонкие щели для воздуха и звука. Через них слышен тихий отсчёт — те самые 5 секунд, когда ещё можно передумать.</span></div></div></div></div>
     <div class="adraw">
       <svg id="asvg" viewBox="0 0 760 800" role="img" aria-labelledby="anat-t">
         <title id="anat-t">Маска SPOILER на голове, вид сбоку: визор, окантовка, боковая панель, прорези, верхний и затылочный ремни</title>
@@ -307,7 +312,7 @@ a{color:inherit;text-decoration:none}
         <g class="ancs"><circle class="anc" data-p="1" cx="560" cy="300" r="5"/><circle class="anc" data-p="2" cx="414" cy="552" r="5"/><circle class="anc" data-p="3" cx="372" cy="612" r="5"/><circle class="anc" data-p="4" cx="304" cy="468" r="5"/><circle class="anc" data-p="5" cx="250" cy="90" r="5"/><circle class="anc" data-p="6" cx="160" cy="306" r="5"/></g>
       </svg>
     </div>
-    <div class="acol r"><div class="co" data-p="1"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd1" aria-label="01 — Визор">01</button><div class="acd" id="cd1" role="tooltip"><div><b>Визор</b><span>Чёрная капля закрывает глаза и лицо целиком. Снаружи — просто глянец, изнутри — экран: на него приходит видео развилки. Свет и шум снаружи не проходят.</span></div></div></div><div class="co" data-p="2"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd2" aria-label="02 — Окантовка">02</button><div class="acd" id="cd2" role="tooltip"><div><b>Окантовка</b><span>Серебристая полоса с надписью SPOILER держит форму визора и плотно прилегает к лицу. Пока она не сомкнулась, маска не включается — поэтому показать можно только будущее того, кто её надел.</span></div></div></div><div class="co" data-p="3"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd3" aria-label="03 — Боковая панель">03</button><div class="acd" id="cd3" role="tooltip"><div><b>Боковая панель</b><span>Закрывает висок и щёку. Внутри — блок, который сверяет владельца с датой и временем рождения из заказа: от этого момента маска отсчитывает развилки.</span></div></div></div></div>
+    <div class="acol r"><div class="co" data-p="1"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd1" aria-label="01 — Визор">01</button><div class="acd" id="cd1" role="tooltip"><div><b>Визор</b><span>Чёрная капля закрывает глаза и лицо целиком. Снаружи — просто глянец, изнутри — экран: на него приходит видео развилки. Свет и шум снаружи не проходят.</span></div></div></div><div class="co" data-p="2"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd2" aria-label="02 — Окантовка">02</button><div class="acd" id="cd2" role="tooltip"><div><b>Окантовка</b><span>Серебристая полоса с надписью SPOILER держит форму визора и плотно прилегает к лицу. Пока она не сомкнулась, маска не включается — поэтому показать можно только будущее того, кто её надел.</span></div></div></div><div class="co" data-p="3"><button type="button" class="cn" aria-expanded="false" aria-describedby="cd3" aria-label="03 — Боковая панель">03</button><div class="acd" id="cd3" role="tooltip"><div><b>Боковая панель</b><span>Закрывает висок и щёку. Внутри — блок, который сверяет владельца с датой и временем рождения из заказа: от этого момента маска отсчитывает развилки.</span></div></div></div></div>
   </div>
 </section>
 
@@ -353,7 +358,7 @@ a{color:inherit;text-decoration:none}
 .row b{display:block;font:300 max(20px,calc(28*var(--u)))/1.1 Inter,sans-serif;letter-spacing:-.01em}
 .row span{display:block;margin-top:6px;font:300 max(15px,calc(18*var(--u)))/1.25 Inter,sans-serif;opacity:.6}
 .verdict{display:inline-block;margin:0;padding:16px 24px;border-radius:24px;background:var(--blue);color:#fff;font:300 max(16px,calc(20*var(--u)))/1.25 Inter,sans-serif;box-shadow:0 0 0 rgba(22,59,241,0);animation:pp 3.2s ease-in-out infinite}
-@media(max-width:900px){.scheme{height:auto;padding:40px 20px 48px;display:flex;flex-direction:column;gap:24px}.scheme>.abs{position:relative;left:auto;top:auto;width:auto}.dia{position:relative;width:calc(100% + 20px);margin-left:-20px;overflow:hidden}.band{display:none}.scheme .num{align-self:flex-end;margin-top:-10px}}
+@media(max-width:900px){.scheme{height:auto;padding:40px 20px 48px;display:flex;flex-direction:column;gap:24px}.scheme>.abs{position:relative;left:auto;top:auto;width:auto}.dia{position:relative;width:calc(100% + 20px);margin-left:-20px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}.band{display:none}.scheme .num{align-self:flex-end;margin-top:-10px}}
 </style>
 <section class="scheme" id="scheme" aria-label="Состав будущего">
   <div class="band" aria-hidden="true"></div>
@@ -396,11 +401,11 @@ a{color:inherit;text-decoration:none}
   <div class="leg abs rv">
     <div><p class="cap">ТЫ ВЫБИРАЕШЬ СЕЙЧАС</p><p class="qq">«Что будет, если я решусь?»</p></div>
     <div><p class="cap">ЧТО ВИДИТ МАСКА</p>
-      <div class="row" data-z="near" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-width="1.5"/></svg><div><b>Ближайшая развилка</b><span>Оба продолжения видны ясно — это и есть 8 секунд демо.</span></div></div>
+      <div class="row" data-z="near" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-width="1.5"/></svg><div><b>Ближайшая развилка</b><span>Оба продолжения видны ясно — это и есть 8 секунд демо.</span></div></div>
       <div class="row" data-z="fade" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-dasharray="4 10"/></svg><div><b>Дальше видимость падает</b><span>Картинка мерцает и распадается.</span></div></div>
-      <div class="row" data-z="edge" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-width="9"/></svg><div><b>Граница</b><span>За ней возможностей ещё нет — о них маска ничего не может сказать.</span></div></div>
+      <div class="row" data-z="edge" tabindex="0"><svg width="64" height="10" aria-hidden="true"><path d="M0 5H64" stroke="#163BF1" stroke-width="9"/></svg><div><b>Граница</b><span>За ней возможностей ещё нет — о них маска ничего не может сказать.</span></div></div>
     </div>
-    <div><p class="verdict">Какой вариант выбрать — решаешь ты: после просмотра или вместо него.</p></div>
+    <div><p class="verdict">Какой вариант выбрать — решаешь ты: после просмотра или вместо него.</p></div>
   </div>
 </section>
 
@@ -441,6 +446,9 @@ a{color:inherit;text-decoration:none}
 .btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .btn[disabled]{opacity:.6;cursor:default;box-shadow:none}
 .status{margin:0;font:300 17px/1.35 Inter,sans-serif;color:rgba(255,255,255,.85)}
+.per{margin:10px 0 0;font:300 18px/1.3 Inter,sans-serif;color:rgba(255,255,255,.72)}
+.note5{margin:-8px 0 0;font:300 16px/1.4 Inter,sans-serif;color:rgba(255,255,255,.82)}
+.cons.cd .note5,.cons.play .note5,.cons.done .note5{display:none}
 .status:empty{display:none}
 .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.14);overflow:hidden;display:none}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#163BF1,#9fb3ff);box-shadow:0 0 12px #163BF1;transition:width 1s linear}
 .cons.cd .pr strong{animation:flick 1s infinite}
@@ -449,7 +457,7 @@ a{color:inherit;text-decoration:none}
 .screen .grain{opacity:.4}
 .cons.play .screen{display:block;animation:fadein .6s}
 @keyframes fadein{from{opacity:0}}
-@media(max-width:1180px){.dgrid{grid-template-columns:minmax(0,1fr);gap:32px}.dgrid>.cons{max-width:680px}}
+@media(max-width:1180px){.dgrid{grid-template-columns:minmax(0,1fr);gap:32px}.dgrid>.cons{max-width:680px;order:-1}}
 @container (max-width:460px){.acts .btn{width:100%;padding:0 18px}}
 @media(max-width:900px){.demo{padding:36px 20px 64px}.dhead{flex-direction:column-reverse;gap:6px;margin-bottom:24px}.dhead .num{align-self:flex-end}.dgrid{grid-template-columns:1fr;gap:28px}.cons{padding:26px 22px}.sd p{padding-left:24px}.acts .btn{width:100%;padding:0 18px;font-size:17px;white-space:nowrap}.stp button{grid-template-columns:30px minmax(0,1fr) 22px;padding:18px 20px}}
 </style>
@@ -461,15 +469,16 @@ a{color:inherit;text-decoration:none}
     <ol class="steps rv" id="steps">
       <li class="stp"><button type="button" aria-expanded="false" aria-controls="sd1"><span class="sn">01</span><span>Мне предстоит выбор</span><span class="pm" aria-hidden="true"></span></button><div class="sd" id="sd1"><div><p>Решение, которое трудно отменить: уйти или остаться, сказать или промолчать.</p></div></div></li>
       <li class="stp"><button type="button" aria-expanded="false" aria-controls="sd2"><span class="sn">02</span><span>Я надеваю маску</span><span class="pm" aria-hidden="true"></span></button><div class="sd" id="sd2"><div><p>Шум снаружи гаснет. Маска ждёт один вопрос.</p></div></div></li>
-      <li class="stp"><button type="button" aria-expanded="false" aria-controls="sd3"><span class="sn">03</span><span>Маска показывает цену</span><span class="pm" aria-hidden="true"></span></button><div class="sd" id="sd3"><div><p>Сумма — в минутах моей жизни, и я вижу её до запуска. В демо это от 12 до 160 минут, в зависимости от вопроса.</p></div></div></li>
-      <li class="stp"><button type="button" aria-expanded="false" aria-controls="sd4"><span class="sn">04</span><span>Я соглашаюсь — или снимаю маску</span><span class="pm" aria-hidden="true"></span></button><div class="sd" id="sd4"><div><p>После «Оплатить» у меня есть 5 секунд, чтобы снять маску. Потом время списывается и видео начинается.</p></div></div></li>
+      <li class="stp"><button type="button" aria-expanded="false" aria-controls="sd3"><span class="sn">03</span><span>Маска показывает цену</span><span class="pm" aria-hidden="true"></span></button><div class="sd" id="sd3"><div><p>Сумма — в минутах моей жизни, и я вижу её до запуска. В демо это от 12 до 160 минут, в зависимости от вопроса.</p></div></div></li>
+      <li class="stp"><button type="button" aria-expanded="false" aria-controls="sd4"><span class="sn">04</span><span>Я соглашаюсь — или снимаю маску</span><span class="pm" aria-hidden="true"></span></button><div class="sd" id="sd4"><div><p>Решаю я: оплатить и смотреть — или снять маску и уйти без просмотра.</p></div></div></li>
     </ol>
     <div class="cons rv" id="card">
       <div><p class="k">ВОПРОС</p><p class="cq">«Что будет, если я решусь?»</p></div>
-      <div><p class="k" id="plab">ЦЕНА ПРОСМОТРА</p><div class="pr"><strong id="pv">38:23:16</strong><span id="pu">твоей жизни</span></div></div>
+      <div><p class="k" id="plab">ЦЕНА ПРОСМОТРА</p><div class="pr"><strong id="pv">38 минут</strong><span id="pu">жизни</span></div><p class="per" id="per">за 8 секунд просмотра</p></div>
       <div class="screen" id="scr"><div class="grain"></div><p id="scrt">ближайшая развилка, видно ясно</p></div>
       <div class="bar" id="bar"><i id="bari"></i></div>
       <div class="acts"><button class="btn p" id="yes" type="button">Оплатить и посмотреть</button><button class="btn" id="no" type="button">Снять маску</button></div>
+      <p class="note5" id="note5">После оплаты есть 5 секунд, чтобы снять маску, — тогда ничего не спишется.</p>
       <p class="status" id="st" aria-live="polite"></p>
     </div>
   </div>
@@ -510,6 +519,7 @@ a{color:inherit;text-decoration:none}
 .qc .zone svg{flex:none}
 .qc h3{margin:0;font:200 max(26px,calc(36*var(--u)))/1.05 Inter,sans-serif;letter-spacing:-.04em}
 .qc .see{margin:0;font:300 17px/1.3 Inter,sans-serif;color:var(--blue2)}
+.qc .meta{margin:0;font:400 13px/1.3 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
 .qc .cost{margin-top:auto;display:block;font:200 56px/1 Inter,sans-serif;letter-spacing:-.05em;white-space:nowrap}
 .qc button{align-self:flex-start;min-height:50px;padding:0 22px;border-radius:322px;border:1px solid var(--blue);background:none;color:var(--blue);font:400 16px/1 Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
 .qc button:hover,.qc button[aria-pressed=true]{background:var(--blue);color:#fff}
@@ -573,29 +583,32 @@ a{color:inherit;text-decoration:none}
 
 <section class="sec" id="catalog" aria-label="Каталог вопросов">
   <div class="shead"><h2 class="big rv">каталог вопросов</h2></div>
-  <p class="intro rv">Чем дальше заглядывает вопрос, тем дороже он стоит.</p>
+  <p class="intro rv">Чем дальше заглядывает вопрос, тем дороже он стоит. Например, тебе предложили работу в другом городе. Демо покажет 8 секунд: ты входишь в незнакомую квартиру с чемоданом. Вопрос из каталога — весь первый год после переезда.</p>
   <div class="cards">
     <article class="qc rv">
       <p class="zone"><svg width="48" height="10" aria-hidden="true"><path d="M0 5H48" stroke="#163BF1" stroke-width="1.5"/></svg>БЛИЖАЙШЕЕ БУДУЩЕЕ</p>
       <h3>«Что будет, если я&nbsp;решусь?»</h3>
-      <p class="see">Ближайшая развилка.</p>
+      <p class="see">В демо — 8 секунд первого шага. Здесь — весь первый год после решения: неделя, месяц, полгода, год.</p>
+      <p class="meta">3 минуты видео · до года вперёд</p>
       <b class="cost">1 день</b>
-      <button type="button" data-q="1" aria-pressed="false">Оформить подписку</button>
+      <button type="button" data-q="1" aria-pressed="false">Купить один просмотр</button>
     </article>
     <article class="qc rv">
       <span class="best">ВЫГОДНОЕ ПРЕДЛОЖЕНИЕ</span>
       <p class="zone"><svg width="48" height="10" aria-hidden="true"><path d="M0 5H48" stroke="#163BF1" stroke-dasharray="4 10"/></svg>ДАЛЬНЕЕ БУДУЩЕЕ</p>
       <h3>«Что будет, если я оставлю всё как&nbsp;есть?»</h3>
-      <p class="see">Более далёкое будущее, 1–2 года.</p>
-      <b class="cost">1 день</b>
-      <button type="button" data-q="2" aria-pressed="false">Оформить подписку</button>
+      <p class="see">Два года, если ничего не менять. Смотрит дальше первой карточки, но за каждый год вперёд берёт меньше всех.</p>
+      <p class="meta">5 минут видео · 1–2 года вперёд</p>
+      <b class="cost">1,5 дня</b>
+      <button type="button" data-q="2" aria-pressed="false">Купить один просмотр</button>
     </article>
     <article class="qc rv">
       <p class="zone"><svg width="48" height="10" aria-hidden="true"><path d="M0 5H48" stroke="#163BF1" stroke-width="9"/></svg>ДАЛЁКОЕ БУДУЩЕЕ</p>
       <h3>«О чём я&nbsp;пожалею?»</h3>
       <p class="see">Далёкое будущее, 2–5 лет.<br>Есть вероятность 99%, что картинка будет нечёткой и мерцающей.</p>
+      <p class="meta">10 минут видео · 2–5 лет вперёд</p>
       <b class="cost">1 год</b>
-      <button type="button" data-q="3" aria-pressed="false">Оформить подписку</button>
+      <button type="button" data-q="3" aria-pressed="false">Купить один просмотр</button>
     </article>
   </div>
 </section>
@@ -605,7 +618,7 @@ a{color:inherit;text-decoration:none}
   <div class="faq">
     <div class="side rv"><p>То, чего нет в условиях и правилах выше.</p></div>
     <div class="fq rv">
-      <details><summary>Почему проект называется SPOILER?<i></i></summary><div class="a"><div><p>Спойлер — знание продолжения раньше времени. Мы не скрываем: увиденное может изменить то, как ты проживёшь свою историю. Поэтому решать, хочешь ли знать, — тебе.</p></div></div></details>
+      <details><summary>Почему проект называется SPOILER?<i></i></summary><div class="a"><div><p>Спойлер — знание продолжения раньше времени. Мы не скрываем: увиденное может изменить то, как ты проживёшь свою историю. Поэтому решать, хочешь ли знать, — тебе.</p></div></div></details>
       <details><summary>Чем демо отличается от вопросов из каталога?<i></i></summary><div class="a"><div><p>Демо заглядывает только к ближайшей развилке, поэтому стоит минуты. Вопросы из каталога смотрят дальше и стоят дни или год. Согласие и отмена устроены одинаково.</p></div></div></details>
       <details><summary>Чем платить?<i></i></summary><div class="a"><div><p>Временем своей жизни. При оплате через банковскую сферу времени {бсв} на первый заказ действует скидка 12 часов.</p></div></div></details>
     </div>
@@ -628,7 +641,7 @@ a{color:inherit;text-decoration:none}
 .film .pp svg{width:16px;height:16px}.film .pp .i-play{display:none}.film.paused .pp .i-play{display:block}.film.paused .pp .i-pause{display:none}
 @media(max-width:900px){.film video{aspect-ratio:4/5;max-height:none}.film .ov{left:20px;right:20px;bottom:24px}.film .kick{left:20px;top:24px}.film .try{width:100%;justify-content:center}.film .ov>div{width:100%}}
 </style>
-<section class="film" id="film" aria-label="Маска SPOILER — ролик">
+<section class="film" id="film" aria-label="Маска SPOILER — ролик">
   <video autoplay muted loop playsinline preload="metadata" poster="media/film-poster.jpg" aria-hidden="true"><source src="media/film.mp4" type="video/mp4"></video>
   <div class="ov">
     <div>
@@ -697,7 +710,7 @@ body.oncart .toast a{display:none}
 <footer class="ft" aria-label="Подвал">
   <div class="grain" aria-hidden="true"></div>
   <div class="fcols">
-    <div><p class="say">Перед трудным выбором — загляни по ту сторону «а если?». Или не заглядывай.</p></div>
+    <div><p class="say">Перед трудным выбором — загляни по ту сторону «а если?». Или не заглядывай.</p></div>
     <div><h4>РАЗДЕЛЫ</h4><ul><li><a href="#about">О проекте</a></li><li><a href="#anatomy">Устройство маски</a></li><li><a href="#scheme">Состав будущего</a></li><li><a href="#demo">Условия демо</a></li><li><a href="#rules">Правила просмотра</a></li></ul></div>
     <div><h4>ПОМОЩЬ</h4><ul><li><a href="#catalog">Каталог вопросов</a></li><li><a href="#faq">Вопросы</a></li><li><a href="#cart" id="fcart">Корзина (0)</a></li></ul></div>
     <div class="clock"><h4>ТЫ НА ЭТОЙ СТРАНИЦЕ</h4><b id="clk">00:00</b></div>
@@ -715,7 +728,7 @@ tk.innerHTML=tk2.innerHTML=Array(4).fill('<span>'+msg+'</span>').join('');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.hero')?i*0.12:0)+'s';io.observe(el)});
 
-// устройство маски: выноски от номеров к деталям; описание открывается при наведении, на телефоне — нажатием
+// устройство маски: выноски от номеров к деталям; описание открывается при наведении, на телефоне — нажатием
 {const an=document.getElementById('anatomy');if(an){
 const grid=document.getElementById('agrid'),svg=document.getElementById('asvg'),leads=document.getElementById('leads');
 const cos=[...an.querySelectorAll('.co')],ancs=[...an.querySelectorAll('.anc')];let pin=null;
@@ -736,7 +749,7 @@ an.querySelectorAll('.ap').forEach(el=>{const p=el.dataset.p;if(fine)el.addEvent
 if(fine)grid.addEventListener('mouseleave',()=>act(pin));
 new ResizeObserver(draw).observe(grid);addEventListener('resize',draw);document.fonts&&document.fonts.ready.then(draw);draw();
 }}
-// финальный ролик: пауза и воспроизведение
+// финальный ролик: пауза и воспроизведение
 {const f=document.getElementById('film'),v=f&&f.querySelector('video'),b=document.getElementById('filmpp');if(v&&b){
 b.addEventListener('click',()=>{if(v.paused){v.play().catch(()=>{});f.classList.remove('paused');b.setAttribute('aria-label','Пауза')}else{v.pause();f.classList.add('paused');b.setAttribute('aria-label','Воспроизвести')}});
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.pause();f.classList.add('paused');b.setAttribute('aria-label','Воспроизвести')}}}
@@ -777,30 +790,30 @@ const stps=[...document.querySelectorAll('.stp')];
 function openStep(i,force){stps.forEach((li,k)=>{const o=k===i?(force?true:!li.classList.contains('open')):false;li.classList.toggle('open',o);li.querySelector('button').setAttribute('aria-expanded',o)})}
 stps.forEach((li,i)=>li.querySelector('button').addEventListener('click',()=>openStep(i)));
 const card=document.getElementById('card'),yes=document.getElementById('yes'),no=document.getElementById('no'),st=document.getElementById('st'),
-pv=document.getElementById('pv'),plab=document.getElementById('plab'),bar=document.getElementById('bar'),bari=document.getElementById('bari'),scrt=document.getElementById('scrt');
+pv=document.getElementById('pv'),plab=document.getElementById('plab'),per=document.getElementById('per'),bar=document.getElementById('bar'),bari=document.getElementById('bari'),scrt=document.getElementById('scrt');
 let state='idle',t=null;
-function reset(){clearInterval(t);state='idle';card.classList.remove('cd','play');yes.disabled=false;yes.textContent='Оплатить и посмотреть';no.textContent='Снять маску';no.hidden=false;
-  plab.textContent='ЦЕНА ПРОСМОТРА';pv.textContent='38:23:16';st.textContent='';bar.style.display='none';bari.style.width='0'}
+function reset(){clearInterval(t);state='idle';card.classList.remove('cd','play','done');yes.disabled=false;yes.textContent='Оплатить и посмотреть';no.textContent='Снять маску';no.hidden=false;
+  plab.textContent='ЦЕНА ПРОСМОТРА';pv.textContent='38 минут';per.textContent='за 8 секунд просмотра';st.textContent='';bar.style.display='none';bari.style.width='0'}
 yes.addEventListener('click',()=>{
-  if(state==='idle'){state='cd';card.classList.add('cd');openStep(3,true);let n=5;yes.disabled=true;no.textContent='Снять маску — отменить';
-    const tickf=()=>{yes.textContent='Списание через '+n+'\u00a0с';st.textContent='Ещё '+n+'\u00a0с можно снять маску — тогда ничего не спишется.'};tickf();
+  if(state==='idle'){state='cd';card.classList.add('cd');openStep(3,true);let n=5;yes.disabled=true;no.textContent='Снять маску — отменить';
+    const tickf=()=>{yes.textContent='Списание через '+n+'\u00a0с';st.textContent='Ещё '+n+'\u00a0с можно снять маску — тогда ничего не спишется.'};tickf();
     t=setInterval(()=>{n--;if(n>0)return tickf();clearInterval(t);play()},1000)}
   else if(state==='done'){reset()}
 });
 function play(){state='play';card.classList.remove('cd');card.classList.add('play');no.hidden=true;yes.textContent='Идёт просмотр';
-  plab.textContent='СПИСАНО';bar.style.display='block';let s=0;const lines=['ближайшая развилка, видно ясно','вариант А — решиться','вариант Б — оставить как есть','дальше видимость падает…','…граница. дальше ничего'];
+  plab.textContent='СПИСАНО';bar.style.display='block';let s=0;const lines=['ближайшая развилка, видно ясно','вариант А — решиться','вариант Б — оставить как есть','дальше видимость падает…','…граница. дальше ничего'];
   st.textContent='Просмотр 00:08';
   t=setInterval(()=>{s++;bari.style.width=(s/8*100)+'%';scrt.textContent=lines[Math.min(lines.length-1,Math.floor(s/8*lines.length))];st.textContent='Просмотр 00:0'+(8-s);
-    if(s>=8){clearInterval(t);state='done';yes.disabled=false;yes.textContent='Начать заново';st.textContent='Просмотр окончен. Выбор по-прежнему за тобой.'}},1000)}
+    if(s>=8){clearInterval(t);state='done';card.classList.add('done');yes.disabled=false;yes.textContent='Начать заново';st.textContent='Просмотр окончен. Выбор по-прежнему за тобой.'}},1000)}
 no.addEventListener('click',()=>{
-  if(state==='idle'||state==='cd'){clearInterval(t);state='done';card.classList.remove('cd');yes.disabled=false;yes.textContent='Надеть маску снова';no.hidden=true;
-    plab.textContent='СПИСАНО';pv.textContent='00:00:00';st.textContent='Маска снята. Ничего не списано.'}
+  if(state==='idle'||state==='cd'){clearInterval(t);state='done';card.classList.add('done');card.classList.remove('cd');yes.disabled=false;yes.textContent='Надеть маску снова';no.hidden=true;
+    plab.textContent='СПИСАНО';pv.textContent='0 минут';per.textContent='просмотра не было';st.textContent='Маска снята. Ничего не списано.'}
 });
 
 // правила: по одному, прочитанное уходит в стопку
-const RL=[['Только своё будущее','Маска показывает продолжение жизни того, кто её надел. Не партнёра, не друга, не ребёнка — только твоё.'],
-['Один вопрос — один сеанс','Чтобы спросить ещё, маску нужно снять, надеть снова и снова увидеть цену.'],
-['Возможное, а не неизбежное','Видео — одно из продолжений. Пока ты не выбрал, другие тоже возможны.'],
+const RL=[['Только своё будущее','Маска показывает продолжение жизни того, кто её надел. Не партнёра, не друга, не ребёнка — только твоё.'],
+['Один вопрос — один сеанс','Чтобы спросить ещё, маску нужно снять, надеть снова и снова увидеть цену.'],
+['Возможное, а не неизбежное','Видео — одно из продолжений. Пока ты не выбрал, другие тоже возможны.'],
 ['Время не возвращается','Списанное нельзя вернуть, отложить или передать другому.']];
 const sbody=document.getElementById('sbody'),go=document.getElementById('go'),slots=document.getElementById('slots'),cnt=document.getElementById('cnt'),stage=document.getElementById('stage');
 slots.innerHTML=RL.map((r,i)=>'<li class="slot"><b>0'+(i+1)+'</b><span></span></li>').join('');
@@ -808,7 +821,7 @@ const sl=[...slots.children];let ri=0;
 function rshow(anim){
   if(ri<RL.length){sbody.innerHTML='<p class="rn">ПРАВИЛО '+(ri+1)+' ИЗ '+RL.length+'</p><h3>'+RL[ri][0]+'</h3><p class="rt">'+RL[ri][1]+'</p>';
     go.className='go';go.innerHTML='Отложить в стопку <span aria-hidden="true">→</span>'}
-  else{sbody.innerHTML='<p class="rn">ВСЕ ПРАВИЛА СОБРАНЫ</p><h3>Четыре правила — целиком в стопке.</h3>';go.className='go ghost';go.textContent='Собрать заново'}
+  else{sbody.innerHTML='<p class="rn">ВСЕ ПРАВИЛА СОБРАНЫ</p><h3>Четыре правила — целиком в стопке.</h3>';go.className='go ghost';go.textContent='Собрать заново'}
   if(anim){sbody.classList.remove('anim');void sbody.offsetWidth;sbody.classList.add('anim')}
   cnt.textContent=Math.min(ri,RL.length)}
 go.addEventListener('click',()=>{
@@ -824,9 +837,9 @@ go.addEventListener('click',()=>{
   ri++;rshow(true)});
 rshow(false);
 
-// корзина: одна подписка; новый выбор заменяет прежний
+// корзина: один разовый просмотр; новый выбор заменяет прежний
 const QS={'1':{zone:'БЛИЖАЙШЕЕ БУДУЩЕЕ',ln:'stroke-width="1.5"',q:'«Что будет, если я решусь?»',cost:'1 день'},
-'2':{zone:'ДАЛЬНЕЕ БУДУЩЕЕ',ln:'stroke-dasharray="4 10"',q:'«Что будет, если я оставлю всё как есть?»',cost:'1 день'},
+'2':{zone:'ДАЛЬНЕЕ БУДУЩЕЕ',ln:'stroke-dasharray="4 10"',q:'«Что будет, если я оставлю всё как есть?»',cost:'1,5 дня'},
 '3':{zone:'ДАЛЁКОЕ БУДУЩЕЕ',ln:'stroke-width="9"',q:'«О чём я пожалею?»',cost:'1 год'}};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -835,11 +848,11 @@ let draft=store.get('spoiler.form')||{},done=null;
 const cEls=[document.getElementById('cart'),document.getElementById('cart2')],fEl=document.getElementById('fcart'),qbtn=[...document.querySelectorAll('.qc button')];
 const toast=document.getElementById('toast'),toastt=document.getElementById('toastt');let tT=null;
 function say2(m){toastt.textContent=m;toast.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>toast.classList.remove('on'),4200)}
-function syncCat(bump){qbtn.forEach(b=>{const on=b.dataset.q===sel;b.setAttribute('aria-pressed',on);b.textContent=on?'Выбрано ✓':'Оформить подписку'});
+function syncCat(bump){qbtn.forEach(b=>{const on=b.dataset.q===sel;b.setAttribute('aria-pressed',on);b.textContent=on?'В корзине ✓':'Купить один просмотр'});
   cEls.forEach(c=>{c.textContent=sel?1:0;c.hidden=!sel;if(bump&&sel)c.animate([{transform:'scale(1.6)'},{transform:'scale(1)'}],{duration:500})});fEl.textContent='Корзина ('+(sel?1:0)+')'}
 qbtn.forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;
-  if(sel===q){sel=null;say2('Подписка убрана из корзины.')}
-  else{const prev=sel;sel=q;done=null;say2(prev?'Подписка заменена: теперь '+QS[q].q+'. Прежняя отменена.':'Подписка '+QS[q].q+' — в корзине.')}
+  if(sel===q){sel=null;say2('Просмотр убран из корзины.')}
+  else{const prev=sel;sel=q;done=null;say2(prev?'Просмотр заменён: теперь '+QS[q].q+'. Прежний выбор отменён.':'Просмотр '+QS[q].q+' — в корзине.')}
   store.set('spoiler.cart',sel?{q:sel}:null);syncCat(true)}));
 syncCat(false);
 const cgrid=document.getElementById('cgrid');
@@ -847,18 +860,18 @@ function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const dmy=v=>{const [y,m,d]=String(v).split('-');return d+'.'+m+'.'+y};
 function line(q){return '<svg width="48" height="10" aria-hidden="true"><path d="M0 5H48" stroke="#163BF1" '+QS[q].ln+'/></svg>'}
 function renderCart(){
-  if(done){const Q=QS[done.q];cgrid.innerHTML='<div class="cbox done" style="grid-column:1/-1"><span class="ok" aria-hidden="true">✓</span><h4>Подписка оформлена</h4><dl><dt>ЗАКАЗ</dt><dd>'+esc(done.id)+'</dd><dt>ВЛАДЕЛЕЦ</dt><dd>'+esc(done.fn+' '+done.ln)+'</dd><dt>РОЖДЕНИЕ</dt><dd>'+esc(dmy(done.bd))+', '+esc(done.bt)+'</dd><dt>ВОПРОС</dt><dd>'+esc(Q.q)+', '+esc(Q.cost)+'</dd></dl><p>Время спишется только при запуске, после твоего согласия.</p><div class="row2"><a class="lnk" href="#top">Вернуться на сайт</a><a class="lnk" href="#catalog">Выбрать другой вопрос</a></div></div>';return}
+  if(done){const Q=QS[done.q];cgrid.innerHTML='<div class="cbox done" style="grid-column:1/-1"><span class="ok" aria-hidden="true">✓</span><h4>Просмотр оформлен</h4><dl><dt>ЗАКАЗ</dt><dd>'+esc(done.id)+'</dd><dt>ВЛАДЕЛЕЦ</dt><dd>'+esc(done.fn+' '+done.ln)+'</dd><dt>РОЖДЕНИЕ</dt><dd>'+esc(dmy(done.bd))+', '+esc(done.bt)+'</dd><dt>ВОПРОС</dt><dd>'+esc(Q.q)+', '+esc(Q.cost)+'</dd></dl><p>Время спишется только при запуске, после твоего согласия.</p><div class="row2"><a class="lnk" href="#top">Вернуться на сайт</a><a class="lnk" href="#catalog">Выбрать другой вопрос</a></div></div>';return}
   if(!sel){cgrid.innerHTML='<div class="empty"><p>В корзине пока пусто.</p><a class="lnk" href="#catalog">Выбрать вопрос в каталоге →</a></div>';return}
   const Q=QS[sel],tmax=today();
-  cgrid.innerHTML='<div class="cbox sub"><h3>ПОДПИСКА</h3><p class="zone">'+line(sel)+esc(Q.zone)+'</p><p class="q">'+esc(Q.q)+'</p><b class="cost">'+esc(Q.cost)+'</b><button class="lnk" type="button" id="rm">Убрать из корзины</button></div>'+
-  '<form class="cbox form" id="of" novalidate><h3>ОФОРМЛЕНИЕ</h3><p class="hintx">Маска сверяет развилку с моментом твоего рождения — поэтому важны дата и время.</p>'+
+  cgrid.innerHTML='<div class="cbox sub"><h3>РАЗОВЫЙ ПРОСМОТР</h3><p class="zone">'+line(sel)+esc(Q.zone)+'</p><p class="q">'+esc(Q.q)+'</p><b class="cost">'+esc(Q.cost)+'</b><button class="lnk" type="button" id="rm">Убрать из корзины</button></div>'+
+  '<form class="cbox form" id="of" novalidate><h3>ОФОРМЛЕНИЕ</h3><p class="hintx">Маска сверяет развилку с моментом твоего рождения — поэтому важны дата и время.</p>'+
   '<div class="two"><div class="fld"><label for="fn">ИМЯ</label><input id="fn" name="fn" autocomplete="given-name" value="'+esc(draft.fn)+'"><p class="err" id="e-fn"></p></div>'+
   '<div class="fld"><label for="ln">ФАМИЛИЯ</label><input id="ln" name="ln" autocomplete="family-name" value="'+esc(draft.ln)+'"><p class="err" id="e-ln"></p></div></div>'+
   '<div class="two"><div class="fld"><label for="bd">ДАТА РОЖДЕНИЯ</label><input id="bd" name="bd" type="date" min="1900-01-01" max="'+tmax+'" value="'+esc(draft.bd)+'"><p class="err" id="e-bd"></p></div>'+
   '<div class="fld"><label for="bt">ВРЕМЯ РОЖДЕНИЯ</label><input id="bt" name="bt" type="time" value="'+esc(draft.bt)+'"><p class="err" id="e-bt"></p></div></div>'+
   '<div class="total"><span>К СПИСАНИЮ ПРИ ЗАПУСКЕ</span><b>'+esc(Q.cost)+' жизни</b></div>'+
-  '<button class="submit" type="submit">Оформить подписку</button></form>';
-  document.getElementById('rm').addEventListener('click',()=>{sel=null;store.set('spoiler.cart',null);syncCat(false);renderCart();say2('Подписка убрана из корзины.')});
+  '<button class="submit" type="submit">Оформить просмотр</button></form>';
+  document.getElementById('rm').addEventListener('click',()=>{sel=null;store.set('spoiler.cart',null);syncCat(false);renderCart();say2('Просмотр убран из корзины.')});
   const f=document.getElementById('of');
   f.addEventListener('input',e=>{const t=e.target;draft[t.name]=t.value;store.set('spoiler.form',draft);t.removeAttribute('aria-invalid');const er=document.getElementById('e-'+t.name);if(er)er.textContent=''});
   f.addEventListener('submit',e=>{e.preventDefault();
@@ -866,7 +879,7 @@ function renderCart(){
     if(!v.fn)bad.fn='Впиши имя.';else if(!nm.test(v.fn))bad.fn='Только буквы, пробел, дефис или апостроф.';
     if(!v.ln)bad.ln='Впиши фамилию.';else if(!nm.test(v.ln))bad.ln='Только буквы, пробел, дефис или апостроф.';
     if(!v.bd)bad.bd='Укажи дату рождения.';else if(v.bd>tmax||v.bd<'1900-01-01')bad.bd='Проверь дату: она не может быть в будущем.';
-    if(!v.bt)bad.bt='Укажи время рождения — хотя бы примерно.';
+    if(!v.bt)bad.bt='Укажи время рождения — хотя бы примерно.';
     ['fn','ln','bd','bt'].forEach(k=>{const i=f[k];i.setAttribute('aria-invalid',!!bad[k]);document.getElementById('e-'+k).textContent=bad[k]||''});
     const first=['fn','ln','bd','bt'].find(k=>bad[k]);if(first){f[first].focus();return}
     done={id:'SP-'+(10000+Math.floor(Math.random()*90000)),q:sel,...v};sel=null;store.set('spoiler.cart',null);syncCat(false);renderCart();scrollTo({top:0})});
