@@ -17,7 +17,7 @@
    PICTURE: видео маски на чёрном, живая схема развилки из колец и лучей
    COLOUR and TYPE: #101010, кобальт #163BF1, бумага #F4F5F1; Inter 200/300/400 как в макете
    LAYOUT: десктоп по координатам макета 1512, ниже 900px — колонка */
-:root{color-scheme:light;--ink:#101010;--blue:#163BF1;--blue2:#0636FA;--paper:#fff;--u:min(1px,calc(100vw / 1512))}
+:root{color-scheme:light;--ink:#101010;--blue:#163BF1;--blue2:#0636FA;--paper:#fff;--u:calc(min(100vw,2560px) / 1512)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--paper);color:var(--blue);font:300 16px/1.2 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -632,7 +632,7 @@ a{color:inherit;text-decoration:none}
 .film::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75) 100%)}
 .film .ov{position:absolute;z-index:2;left:calc(123*var(--u));right:calc(123*var(--u));bottom:calc(70*var(--u) + 20px);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .film .kick{position:absolute;z-index:2;left:calc(123*var(--u));top:calc(60*var(--u) + 20px);margin:0;font:400 13px/1 Inter,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.7)}
-.film h2{margin:0 0 26px;max-width:640px;font:200 max(34px,calc(64*var(--u)))/1.02 Inter,sans-serif;letter-spacing:-.06em}
+.film h2{margin:0 0 26px;max-width:max(640px,calc(640*var(--u)));font:200 max(34px,calc(64*var(--u)))/1.02 Inter,sans-serif;letter-spacing:-.06em}
 .film .try{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 30px;border-radius:322px;background:#fff;color:var(--blue);font:400 18px/1 Inter,sans-serif;transition:box-shadow .35s}
 .film .try svg{transition:transform .35s}.film .try:hover{box-shadow:0 0 44px 6px rgba(22,59,241,.6)}.film .try:hover svg{transform:translateX(6px)}
 .film .try:focus-visible{outline:2px solid #fff;outline-offset:4px}
